@@ -1,4 +1,5 @@
 import 'server-only';
+import { embedText } from '@/lib/ai/embed';
 import { createAdminClient } from '@/lib/supabase/admin';
 
 type Chunk = { content: string; source_name: string };
@@ -28,15 +29,15 @@ async function openrouter(path: string, body: Record<string, unknown>) {
 }
 
 async function knowledgeFor(question: string) {
-  const embedded = await openrouter('embeddings', {
-    model: process.env.AI_EMBEDDING_MODEL || 'qwen/qwen3-embedding-8b',
-    input: question.slice(0, 2000),
-  });
-  const vector = (embedded?.data as { embedding?: number[] }[] | undefined)?.[0]?.embedding;
-  if (!vector || vector.length !== Number(process.env.AI_EMBEDDING_DIM || 1024)) return [];
+  let vector: number[];
+  try {
+    vector = await embedText(question.slice(0, 2000), 'query');
+  } catch {
+    return [];
+  }
   const admin = createAdminClient();
   const { data } = await admin.rpc('match_knowledge_chunks', {
-    query_embedding: vector,
+    query_embedding: `[${vector.join(',')}]`,
     match_count: 5,
     match_threshold: 0.5,
   });

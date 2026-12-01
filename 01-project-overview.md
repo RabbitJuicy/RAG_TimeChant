@@ -157,7 +157,7 @@
 - [x] **收件 domain**：主 domain 的 MX 唔改。收信用 subdomain，MX 指去 Resend。App 若在 `rabbitjuicy.com` 或 `app.rabbitjuicy.com`，收信域係 `cs.rabbitjuicy.com`；App 若在 `cs.rabbitjuicy.com`，收信域係 `mail.rabbitjuicy.com`。
 - [ ] **收件地址清單**：例如 `support@cs.rabbitjuicy.com`。地址、顯示名、簽名、default 未提供。
 - [ ] **客戶用簡體中文寫信**：照用繁體回覆（預設），定跟客戶用簡體？
-- [ ] **私隱**：接唔接受客戶 email 內容經 OpenRouter 傳去 DeepSeek / Qwen 嘅 provider 處理？
+- [x] **私隱**：接受。客戶 email 內容可以經 OpenRouter 傳去文件寫明的國產模型處理。聊天用 DeepSeek，失敗再試 Qwen 同 GLM。搜尋用 Qwen embedding。原因：項目擁有人 2026-12-01 選擇。知識庫頁面等版面，未做畫面。
 - [x] **月費方向**：唔用 Vercel。用 AWS + Resend + Supabase + OpenRouter（見 `02` §15）。AWS 帳號未接入。
 - [x] **回覆集中在平台**：系統名 TimeChant RAG。客人信在本平台回覆，用來睇同事效率同埋共用管理。Gmail 只轉寄入來。原因：項目擁有人 2026-11-29 指定。
 

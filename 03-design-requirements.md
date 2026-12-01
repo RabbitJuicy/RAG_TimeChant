@@ -79,7 +79,7 @@
 
 > 2026-11-28 項目擁有人：擺位跟 Help Scout。收件箱總覽用卡片加表格；進入某個收件箱後，左邊係資料夾（待接手 / 我的 / 草稿 / 跟進中 / 已完成），中間係信件表，詳情係中間信件加右邊概況。顏色唔改，繼續用 §2。唔做 Help Scout 的 Spam、Scout、Customers。
 >
-> 2026-12-01 項目擁有人：登入頁唔再用 `main_.png`。改為左上名稱「TimeChant RAG System」、Welcome back、電郵、密碼、Remember for 30 days、Forgot password、Sign in。顏色仍然用 §2，唔用外來圖的紫色。冇 Sign in with GitHub，冇 Sign up。首頁仍然用 `main_.png`。
+> 2026-12-01 項目擁有人：登入頁唔再用 `main_.png`。改為左上名稱「TimeChant RAG System」、Welcome back、電郵、密碼、Remember for 30 days、Forgot password、Sign in。顏色仍然用 §2，唔用外來圖的紫色。冇 Sign in with GitHub，冇 Sign up。同日其後刪除橫額首頁，`/` 同 `/login` 都用這個登入表。`main_.png` 唔再出現。
 
 ### Desktop（≥1024px）
 ```
@@ -105,7 +105,7 @@
 ## 6. 各頁面設計規格
 
 ### 6.1 `/login`
-- 米白全頁，左上對齊，唔用置中卡片，唔用 `main_.png`
+- 米白全頁，登入表放畫面中間，欄內文字仍然靠左。唔用 `main_.png`
 - 頂部：橙色小標記 +「TimeChant RAG System」
 - 標題「Welcome back」，下面一行「Please enter your details」
 - 輸入框：白色底、1px border、focus 時 border 變 accent。標籤係 Email address、Password

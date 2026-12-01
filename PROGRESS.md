@@ -4,20 +4,22 @@
 > 每一日開工之前先讀完 `01-project-overview.md`、`02-technical-requirements.md`、`03-design-requirements.md`，再讀這份檔。先看「目前狀態」、「已決定」、工作日誌最新一日、「下一步」，再做下一日的工作。當日有新決定或做完的功能，同一日寫返呢度。唔好把 API key、密碼、webhook secret 寫入這份檔。
 
 ## 目前狀態
-- 進行中嘅 Milestone：M1 程式同畫面已用緊，收信實測未通過，所以未去 M2
+- 進行中：RAG 知識庫，同時開始放 GitHub。真信測試仍然押後。未上 AWS。GitHub 帳號係 RabbitJuicy。倉庫未選定，代碼未推
 - 系統名：TimeChant RAG。本地網址 `http://localhost:3000`，而家由 Docker 開住登入頁。之前的 `npm run dev` 已停，因為 3000 只可以一個用。上線網址 `https://www.rabbitjuicy.com`（2026-12-01 改為用 www。`n8n` 同 `freescout` 唔改）。未上 AWS
 - 已用 `timechantasia@gmail.com` 登入，睇過收件箱同 Email 頁
-- 唯一啟用中的信箱：`timechantasia@gmail.com`（顯示名 Timechant，預設信箱）。`sales@cs.rabbitjuicy.com` 同 `support@cs.rabbitjuicy.com` 已停用，Email 頁唔顯示
+- 示範同事 Ada Chen、Ben Wong、Chloe Lam 已可登入。密碼在 Supabase Auth，原文冇寫入呢份文件。Admin 密碼未改
+- 啟用中的信箱：`timechantasia@gmail.com`（Timechant，預設）、`sales@cs.rabbitjuicy.com`（Sales）、`support@cs.rabbitjuicy.com`（Support）。四封示範信已在收件箱。Email 頁仍然不列出 `@cs.rabbitjuicy.com`
 - Resend API key 已在 Email 頁，狀態 Set。名稱係 `TimeChant RAG send`，權限係 Sending access，只限 `cs.rabbitjuicy.com`。Webhook secret 仍然 Not set。Webhook 網址係 `http://localhost:3000/api/webhooks/resend`，外面送唔入來
 - `cs.rabbitjuicy.com` 已在 Resend，區域 `ap-northeast-1`，狀態 verified。DKIM、SPF、`rsend.cs`、收信 MX 都已核實。`freescout`、`n8n`、`@`、`www` 四條 A 未改。`rabbitjuicy.com` 的 MX 未動
-- 真信測試未做。Gmail 未轉寄去 Resend
+- 真信測試未做。Gmail 未轉寄去 Resend。項目擁有人 2026-12-01 把 GitHub 同真信測試押後，先做 RAG 知識庫
+- RAG 知識庫的上載、列表、刪除已接上。頁面未做，等版面。`OPENROUTER_API_KEY` 已填。試過一次 embedding，回傳 1024 維。原文冇寫入呢份文件
 
 ## 里程碑總覽
 - [ ] M1 初始化 + DB + Auth + Docker + GitHub（進行中）
 - [ ] M2 收發信 + Queue
 - [ ] M3 UI + 協作 + PWA/Push
 - [ ] M4 AI
-- [ ] M5 RAG + Dashboard
+- [ ] M5 RAG + Dashboard（知識庫上載、列表、刪除已接上；頁面同 Dashboard 未做）
 - [ ] M6 上線 AWS
 
 ## 已決定
@@ -40,10 +42,11 @@
 - 客人信集中在 TimeChant RAG 回覆，同事不要在 Gmail 裡直接回。原因：項目擁有人 2026-11-29 指定，要在同一個平台睇同事回覆效率同埋管理
 - 唔使加裝 Cursor skill
 - Next.js 鎖 `15.5.29`，唔升 16
-- 收件箱、同事頁跟 `03`。首頁用 `main_.png`（Timechant 橫額），原因：項目擁有人指定用這張圖做 index。登入頁 2026-12-01 改為左上「TimeChant RAG System」的 Welcome back 版，顏色仍然用 `03` §2，唔再用登入頁橫額。原因：項目擁有人指定跟新附圖，並保留 Claude 色
+- 收件箱、同事頁跟 `03`。2026-12-01 項目擁有人刪除橫額首頁，`/` 同 `/login` 都係 Welcome back 登入表，並放在畫面中間。欄內文字仍然靠左。`main_.png` 唔再做首頁。顏色仍然用 `03` §2
 - 登入只用電郵同密碼。登入頁唔再顯示 Sign in with GitHub。公開註冊保持關閉。原因：項目擁有人 2026-12-01 要刪除 GitHub 登入掣。代碼仍然放 GitHub
 - 當日有進展必須寫入 `PROGRESS.md`，唔好等再提醒。原因：項目擁有人 2026-12-01 指定。收工時 hook 會再提醒一次。密鑰只寫已填或未填
 - App 公開網址係 `https://www.rabbitjuicy.com`。收信域仍然係 `cs.rabbitjuicy.com`。本地開發仍然用 `http://localhost:3000`。`n8n` 同 `freescout` 唔改。原因：項目擁有人 2026-12-01 先揀 `app.rabbitjuicy.com`，同日改為 www，因為 n8n 每日要用
+- 上 AWS 之前先做好 RAG。原因：項目擁有人 2026-12-01 指定。同日再決定：客人信可以經 OpenRouter 交國產模型；聊天用 DeepSeek，失敗再試 Qwen 同 GLM；搜尋用 Qwen embedding；而家先做知識庫，GitHub 同真信測試押後；知識庫頁面等版面，先做上載、列表、刪除
 
 ## 缺漏資料（要項目擁有人填）
 
@@ -55,10 +58,10 @@
 - [x] 系統名：TimeChant RAG
 - [ ] Logo 檔（唔用 `main_.png`）
 - [ ] 客戶寫簡體時，回覆用繁體（文件預設）定跟簡體
-- [ ] 是否接受客戶信件內容經 OpenRouter 交國產模型處理
-- [ ] 2026-11-28：每封信加一個 AI agent，睇一次並教點寫；資料用 RAG；模型稱為阿里巴巴「天文」。對完 `01` / `02` 後未改程式，等項目擁有人確認下面三點
+- [x] 是否接受客戶信件內容經 OpenRouter 交國產模型處理：接受（2026-12-01）。聊天用 DeepSeek，失敗再試 Qwen 同 GLM。搜尋用 Qwen embedding
+- [x] 2026-11-28 的模型問題：不用另找「天文」。沿用上面的 DeepSeek、Qwen、GLM。知識庫頁面仍然等版面
 - [x] 第一個 Admin 的 email：`timechantasia@gmail.com`
-- [ ] GitHub repo 放邊個帳號、repo 名（未開就填「未開」）
+- [ ] GitHub：帳號係 RabbitJuicy（2026-12-01 主頁確認）。repo 名未選定。這部電腦未裝 `gh`，代碼未推
 - [x] Supabase project：`https://lgohxszuzwaxetjvfwgh.supabase.co`（Lesson8RAG）。API key 只放 `.env`
 - [ ] AWS 帳號開咗未（M1 未用，Docker 本地跑通先接）
 
@@ -72,10 +75,20 @@
 - 項目擁有人指定：當日有進展必須自動寫入 `PROGRESS.md`。規則同收工 hook 已加上。冇新事實唔寫空日誌。密鑰仍然只寫已填或未填
 - Docker image 已建成，容器開住。瀏覽器開到 `http://localhost:3000/login`，見到 TimeChant RAG System、Welcome back、Sign in。冇 GitHub 登入掣。代碼未推上 GitHub：這部電腦未裝 `gh`，repo 帳號同名稱仍未定
 - 項目擁有人 23:00 再繼續，要求先保存全部更新。已在這部電腦留低一個版本。`.env` 同 `.data` 冇放進去。Cursor 的網上私人備份在 Windows 未支援，未做。GitHub 仍然等帳號同 repo 名
+- `http://localhost:3000` 一度打唔開，因為 Docker Desktop 已停，3000 冇程式聽。已重新開 Docker，登入頁再回應
+- 項目擁有人要刪除橫額首頁。`/` 改為同 `/login` 的 Welcome back 登入表。已登入再開首頁會去 dashboard。`main_.png` 唔再顯示
+- 項目擁有人要將登入表移到畫面中間。欄內文字仍然靠左
+- 項目擁有人要為示範帳號設定密碼。Ada Chen、Ben Wong、Chloe Lam 已在 Supabase Auth 設定密碼，並已試登入成功。原文冇寫入呢份文件。Admin 密碼未改
+- 項目擁有人要用示範資料測試系統。已重新啟用 Sales 同 Support。收件箱見到 Assigned 三封、Unassigned 一封。已打開「Sample: How should we store the juice?」。Email 頁仍然不列出這兩個地址。預設信箱仍然係 Gmail
+- 項目擁有人要在上 AWS 之前先做好 RAG，並選擇：接受客人信經 OpenRouter 交國產模型；模型用文件的 DeepSeek、Qwen、GLM 同 Qwen embedding；而家先做知識庫，GitHub 同真信測試押後；知識庫頁面等版面
+- 已加上知識庫上載、列表、刪除。文字會切成約 500 字一段再計算 embedding。回覆草稿的搜尋改為用同一個 embedding。未做知識庫頁面。`OPENROUTER_API_KEY` 未填
+- 項目擁有人已在 `.env` 填 `OPENROUTER_API_KEY` 並儲存。容器已重新載入。試過一次 embedding，狀態成功，維度 1024。原文冇寫入呢份文件
+- 項目擁有人要開始放 GitHub，並出示帳號 RabbitJuicy 的主頁。可見的相關倉庫有 `rag_project`、`RAG_TimeChant_project`、`RAG_TimeChant`，都是私人倉庫，未看內容。這部電腦未裝 `gh`。未推代碼，未改 DNS
 
 **下一步：**
-- [ ] 項目擁有人提供 GitHub 帳號同 repo 名，再推代碼。AWS 仍然未接
-- [ ] `https://www.rabbitjuicy.com` 開到 TimeChant RAG 之後，先加 Resend webhook `https://www.rabbitjuicy.com/api/webhooks/resend`（event `email.received`）。跟住 Gmail 轉寄，再寄一封英文測試信
+- [x] 在 `.env` 填 `OPENROUTER_API_KEY`。已填，embedding 回傳 1024 維
+- [ ] 項目擁有人提供知識庫頁版面，再做畫面
+- [ ] 項目擁有人選定 GitHub 倉庫後再推代碼。帳號係 RabbitJuicy。真信測試同 Gmail 轉寄仍然押後。AWS 仍然在 RAG 之後
 
 ### 2026-11-30
 **完成咗：**
