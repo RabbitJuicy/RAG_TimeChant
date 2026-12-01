@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #faf9f5;
+  --bg-card: #ffffff;
+  --bg-hover: #f5f4ed;
+  --text-primary: #1f1e1d;
+  --text-secondary: #6b6966;
+  --text-tertiary: #a3a19c;
+  --accent: #d97757;
+  --accent-hover: #c15f3c;
+  --accent-subtle: #f5e6df;
+  --border: #e8e6e1;
+  --success: #6b9e78;
+  --warning: #c9a227;
+  --danger: #c2544a;
+  --font-heading: Georgia, "Times New Roman", serif;
+  --font-body: -apple-system, "Segoe UI", "PingFang HK", "Microsoft JhengHei", sans-serif;
+}
+
+@theme inline {
+  --color-bg-primary: var(--bg-primary);
+  --color-bg-card: var(--bg-card);
+  --color-bg-hover: var(--bg-hover);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-text-tertiary: var(--text-tertiary);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-subtle: var(--accent-subtle);
+  --color-border: var(--border);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-danger: var(--danger);
+  --font-heading: var(--font-heading);
+  --font-body: var(--font-body);
+}
+
+body {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 15px;
+}
+
+h1,
+h2 {
+  font-family: var(--font-heading);
+}

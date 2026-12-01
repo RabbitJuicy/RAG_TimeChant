@@ -1,0 +1,12 @@
+{
+  "version": 1,
+  "hooks": {
+    "stop": [
+      {
+        "command": "node .cursor/hooks/update-progress.js",
+        "timeout": 15,
+        "loop_limit": 1
+      }
+    ]
+  }
+}
