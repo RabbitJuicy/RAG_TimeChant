@@ -4,7 +4,7 @@
 > 每一日開工之前先讀完 `01-project-overview.md`、`02-technical-requirements.md`、`03-design-requirements.md`，再讀這份檔。先看「目前狀態」、「已決定」、工作日誌最新一日、「下一步」，再做下一日的工作。當日有新決定或做完的功能，同一日寫返呢度。唔好把 API key、密碼、webhook secret 寫入這份檔。
 
 ## 目前狀態
-- 進行中：RAG 知識庫，同時開始放 GitHub。真信測試仍然押後。未上 AWS。GitHub 帳號係 RabbitJuicy。倉庫未選定，代碼未推
+- 進行中：RAG 知識庫。代碼放 `RabbitJuicy/RAG_TimeChant`。真信測試仍然押後。未上 AWS
 - 系統名：TimeChant RAG。本地網址 `http://localhost:3000`，而家由 Docker 開住登入頁。之前的 `npm run dev` 已停，因為 3000 只可以一個用。上線網址 `https://www.rabbitjuicy.com`（2026-12-01 改為用 www。`n8n` 同 `freescout` 唔改）。未上 AWS
 - 已用 `timechantasia@gmail.com` 登入，睇過收件箱同 Email 頁
 - 示範同事 Ada Chen、Ben Wong、Chloe Lam 已可登入。密碼在 Supabase Auth，原文冇寫入呢份文件。Admin 密碼未改
@@ -61,7 +61,7 @@
 - [x] 是否接受客戶信件內容經 OpenRouter 交國產模型處理：接受（2026-12-01）。聊天用 DeepSeek，失敗再試 Qwen 同 GLM。搜尋用 Qwen embedding
 - [x] 2026-11-28 的模型問題：不用另找「天文」。沿用上面的 DeepSeek、Qwen、GLM。知識庫頁面仍然等版面
 - [x] 第一個 Admin 的 email：`timechantasia@gmail.com`
-- [ ] GitHub：帳號係 RabbitJuicy（2026-12-01 主頁確認）。repo 名未選定。這部電腦未裝 `gh`，代碼未推
+- [x] GitHub：帳號 RabbitJuicy，倉庫 `RAG_TimeChant`（2026-12-01 項目擁有人選定，並要取代倉庫內的代碼）
 - [x] Supabase project：`https://lgohxszuzwaxetjvfwgh.supabase.co`（Lesson8RAG）。API key 只放 `.env`
 - [ ] AWS 帳號開咗未（M1 未用，Docker 本地跑通先接）
 
@@ -83,12 +83,13 @@
 - 項目擁有人要在上 AWS 之前先做好 RAG，並選擇：接受客人信經 OpenRouter 交國產模型；模型用文件的 DeepSeek、Qwen、GLM 同 Qwen embedding；而家先做知識庫，GitHub 同真信測試押後；知識庫頁面等版面
 - 已加上知識庫上載、列表、刪除。文字會切成約 500 字一段再計算 embedding。回覆草稿的搜尋改為用同一個 embedding。未做知識庫頁面。`OPENROUTER_API_KEY` 未填
 - 項目擁有人已在 `.env` 填 `OPENROUTER_API_KEY` 並儲存。容器已重新載入。試過一次 embedding，狀態成功，維度 1024。原文冇寫入呢份文件
-- 項目擁有人要開始放 GitHub，並出示帳號 RabbitJuicy 的主頁。可見的相關倉庫有 `rag_project`、`RAG_TimeChant_project`、`RAG_TimeChant`，都是私人倉庫，未看內容。這部電腦未裝 `gh`。未推代碼，未改 DNS
+- 項目擁有人要開始放 GitHub，並出示帳號 RabbitJuicy 的主頁。其後選定 `RAG_TimeChant`，要求用這份程式取代倉庫內的代碼。倉庫原本只有 `.gitattributes`。`.env` 沒有放進去
 
 **下一步：**
 - [x] 在 `.env` 填 `OPENROUTER_API_KEY`。已填，embedding 回傳 1024 維
 - [ ] 項目擁有人提供知識庫頁版面，再做畫面
-- [ ] 項目擁有人選定 GitHub 倉庫後再推代碼。帳號係 RabbitJuicy。真信測試同 Gmail 轉寄仍然押後。AWS 仍然在 RAG 之後
+- [x] 代碼放上 `RabbitJuicy/RAG_TimeChant`。倉庫原本只有一個空的初始提交
+- [ ] 項目擁有人提供知識庫頁版面，再做畫面。真信測試同 Gmail 轉寄仍然押後。AWS 仍然在 RAG 之後
 
 ### 2026-11-30
 **完成咗：**
