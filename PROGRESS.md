@@ -4,7 +4,7 @@
 > 每一日開工之前先讀完 `01-project-overview.md`、`02-technical-requirements.md`、`03-design-requirements.md`，再讀這份檔。先看「目前狀態」、「已決定」、工作日誌最新一日、「下一步」，再做下一日的工作。當日有新決定或做完的功能，同一日寫返呢度。唔好把 API key、密碼、webhook secret 寫入這份檔。
 
 ## 目前狀態
-- 進行中：RAG 知識庫。代碼放 `RabbitJuicy/RAG_TimeChant`。真信測試仍然押後。未上 AWS
+- 進行中：RAG 知識庫。代碼已推上 `RabbitJuicy/RAG_TimeChant` 的 `main`，提交 `b0a9801`。真信測試仍然押後。未上 AWS
 - 系統名：TimeChant RAG。本地網址 `http://localhost:3000`，而家由 Docker 開住登入頁。之前的 `npm run dev` 已停，因為 3000 只可以一個用。上線網址 `https://www.rabbitjuicy.com`（2026-12-01 改為用 www。`n8n` 同 `freescout` 唔改）。未上 AWS
 - 已用 `timechantasia@gmail.com` 登入，睇過收件箱同 Email 頁
 - 示範同事 Ada Chen、Ben Wong、Chloe Lam 已可登入。密碼在 Supabase Auth，原文冇寫入呢份文件。Admin 密碼未改
@@ -89,6 +89,7 @@
 - 項目擁有人確認「john mail」係指垃圾郵件 junk mail。關鍵字名單未給。垃圾郵件數量同寄件 email address 要顯示喺邊，未決定。未改收信規則
 - 已加兩個垃圾郵件擋法。信下方有 Block as junk，確認後擋住那個寄件地址，之後同一地址不再入收件箱。Admin 的 Settings 可以加入 junk keywords，新信含有任何一個 keyword 都不入庫。試過加入再刪除測試 keyword。果汁示範信只開過確認，未真的擋住。關鍵字測試 3 項通過
 - Email 頁改成收件總覽，並加入圖入面八個地址。連同原本三個，11 個信箱都是啟用。`@cs.rabbitjuicy.com` 不再被這頁藏起。撳 1-Amazon US (TimeChant) 會開到該信箱的 Unassigned，而家是 0 封。舊系統那些大數字沒有抄過來。Gmail 仍未轉寄，webhook secret 仍然 Not set
+- 已檢查並推上 GitHub `main`，提交 `b0a9801`。26 項測試通過。回信 `reply+` 測試仍然失敗，未改。`.env` 沒有推上
 
 **下一步：**
 - [ ] 修回信的 `reply+` 地址，令對話 id 保留。真信測試同 Gmail 轉寄仍然押後。AWS 仍然在 RAG 之後
