@@ -1,5 +1,7 @@
 # 設計版面需求
 
+> 文件衝突時：視覺以本文件為準，技術以 `02` 為準。同 `PROGRESS.md` 最新決定有衝突時，跟 `PROGRESS.md`。冇寫的版面唔准自己畫，要停低問。
+
 ## 1. 設計原則
 
 - **極簡約**：大量留白、唔多裝飾、內容為主
@@ -77,30 +79,31 @@
 
 ## 5. 版面結構
 
-> 2026-11-28 項目擁有人：擺位跟 Help Scout。收件箱總覽用卡片加表格；進入某個收件箱後，左邊係資料夾（待接手 / 我的 / 草稿 / 跟進中 / 已完成），中間係信件表，詳情係中間信件加右邊概況。顏色唔改，繼續用 §2。唔做 Help Scout 的 Spam、Scout、Customers。
+> 2026-11-28 項目擁有人：擺位跟 Help Scout。收件箱總覽用卡片加表格；進入某個收件箱後，左邊係資料夾，中間係信件表。顏色唔改，繼續用 §2。唔做 Help Scout 的 Spam、Scout、Customers。畫面資料夾名用英文：Unassigned、Mine、Drafts、Assigned、Closed。下面的線框為準。
 >
 > 2026-12-01 項目擁有人：登入頁唔再用 `main_.png`。改為左上名稱「TimeChant RAG System」、Welcome back、電郵、密碼、Remember for 30 days、Forgot password、Sign in。顏色仍然用 §2，唔用外來圖的紫色。冇 Sign in with GitHub，冇 Sign up。同日其後刪除橫額首頁，`/` 同 `/login` 都用這個登入表。`main_.png` 唔再出現。
 
 ### Desktop（≥1024px）
 ```
-┌────────────────────────────────────────────┐
-│  Top Bar (56px，米白)：名稱 · 收件箱 · 設定 │
-├──────────┬─────────────────────────────────┤
-│ 資料夾    │  信件表：客戶 · 對話 · 編號 · 等待 │
-│ 220px    │                                 │
-│ 待接手    │                                 │
-│ 我的      │                                 │
-│ 草稿      │                                 │
-│ 跟進中    │                                 │
-│ 已完成    │                                 │
-└──────────┴─────────────────────────────────┘
+┌──────────────────────────────────────────────────────────┐
+│  Top bar：TimeChant RAG · Inboxes · Settings             │
+├──────────┬───────────────────────────────────────────────┤
+│ Folders  │  Customer · Conversation · Number · Staff · Waiting │
+│ Unassigned│                                               │
+│ Mine     │                                               │
+│ Drafts   │                                               │
+│ Assigned │                                               │
+│ Closed   │                                               │
+└──────────┴───────────────────────────────────────────────┘
 ```
 
+`/dashboard` 是 Inbox overview：每個啟用信箱一張卡，下面同一組數字的表。欄位是 Inbox、Address、Unassigned、Mine、Assigned。
+
 ### Mobile（<768px，PWA 主要場景）
-- 冇 sidebar，改 bottom tab bar（Inbox / 跟進中 / 設定）
-- Top bar 精簡：Logo + 通知 icon
-- 所有列表 item 夠大（min-height 64px）方便手指撳
-- Email 詳情頁嘅操作按鈕（接手/回覆/完成）固定喺底部
+- 冇 sidebar，改 bottom tab：Inboxes、Mine、Settings
+- Top bar 精簡：名稱 + 通知 icon
+- 列表每一行夠大（min-height 64px）方便手指撳
+- 詳情的 Hand to a colleague 同 Send 在信件下面，窄畫面可以固定在底部
 
 ## 6. 各頁面設計規格
 
@@ -114,50 +117,33 @@
 - 錯誤提示：`--danger` 細字放按鈕上方，唔好用彈窗
 
 ### 6.2 `/inbox`（列表頁）
-- 頂部：頁面標題（serif H1「收件箱」）+ filter tabs
-- Filter tabs：`全部 / 待接手(n) / 我跟進中 / 已完成`
-  - 選中 tab：accent 字 + 底部 2px accent 線；未選中：secondary 色
-- Email card（每封一張，白色底、12px 圓角、1px border）：
-  ```
-  ┌─────────────────────────────────────────┐
-  │ [分類 badge]          未讀●   2小時前    │
-  │ 陳大文 — ABC 公司（semibold）            │
-  │ 查詢產品報價（主旨）                      │
-  │ AI 摘要：想了解 X100 型號嘅批量價格…      │
-  │ (secondary 色，一行 truncate)            │
-  │                        [跟進中：阿明]    │
-  └─────────────────────────────────────────┘
-  ```
-- 未讀：主旨 semibold + 右上一個 accent 色圓點
-- 分類 badge：圓角 pill、`--accent-subtle` 底 + `--accent-hover` 字
-- 狀態 badge：
-  - 待接手：無 badge（預設態）
-  - 跟進中：灰底 pill「跟進中：XX」
-  - 已完成：`--success` 色細字「✓ 已完成」，成卡 opacity 0.6
+- 左邊資料夾，中間是表，不是一封一張卡。標題是該資料夾的英文名，例如 Unassigned
+- Unassigned 標題下有一行：New mail arrives here. Open a message to read it, then hand it to a colleague.
+- 表頭：Customer、Conversation、Number、Staff、Waiting
+- Customer 用 semibold。Conversation 第一行是主旨，未讀用 semibold；第二行是摘要，13px、`--text-secondary`、一行 truncate
+- Staff 未有人跟時寫 Unassigned，有人跟時寫該同事的名字
+- 空列表：置中 icon +「No conversations yet」
+- 分類值在資料庫是繁體，畫面翻譯成英文，不用中文卡片樣式
 
 ### 6.3 `/inbox/[id]`（詳情頁）
-- 頂部：返回掣 + 主旨（H2 serif）
+- 頂部：Back to list + 主旨
 - Thread：每封 email 一張白卡，寄件人名 semibold + 時間 secondary
-  - 客戶嘅 email：靠左
+  - 客戶的 email：靠左
   - 公司回覆：微淡 `--bg-hover` 底色區分
-- **AI 草擬區**（重點區域）：
-  - 卡片頂部有細字標籤「✦ AI 草擬」（accent 色）
-  - 內容可編輯（textarea / contenteditable）
-  - 下方按鈕：「重新草擬」（secondary 按鈕）+「寄出回覆」（accent 主按鈕）
-- **操作列**（mobile 固定底部，desktop 放頂部右邊）：
-  - 未接手：「✋ 接手呢個查詢」accent 主按鈕
-  - 自己跟進中：顯示「你正在跟進中」+「放手」文字連結
-  - 他人跟進中：灰字「XX 跟進中」（Admin 多個「改派」連結）
-  - 「標記完成」：secondary 按鈕
+- **Junk mail**：信的下方有 Block as junk。先問一次，確認掣用 danger 色。擋住的是這個寄件地址，之後同一地址不再入收件箱
+- **Hand to a colleague**：accent 細字標題。下面一行 Followed by，未有人跟就寫 nobody yet。每位在職同事一個名掣。撳名先交這一封。打開這頁不會把閱讀的人變成跟進人。冇「接手」或「放手」掣
+- **RAG draft**：accent 細字標題，左邊用項目擁有人提供的對話框「Ai」圖（右上兩粒星，唔用 emoji，唔用手畫代替）。內容可編輯。人睇完先撳 Send。Send 是 accent 主按鈕。未撳 Send 不會寄出
+- Email 頁用項目擁有人 2026-12-05 提供的收件總覽：每個啟用信箱一張卡，下面是 Inbox Name、Address、Unassigned、Mine、Assigned。顏色仍用 `03` §2。數字是本系統已入庫的信，唔抄舊系統的數字。知識庫頁同統計 Dashboard 的其他版面仍然等項目擁有人給版面
 
 ### 6.4 `/admin/staff`
 - 簡單表格：名稱 / Email / Role / 狀態 / 操作
 - 頂部右邊「+ 新增同事」accent 按鈕 → 開 modal（email + 名 + role）
 - 停用：文字連結「停用」→ confirm modal（`--danger` 色確認掣）
 - Modal：置中白卡、背後半透明黑罩（rgba(0,0,0,0.3)）
+- Admin 的 Settings 有 Junk keywords。加入的字如果出現在新信的主旨或內文，該信不入收件箱
 
 ### 6.5 `/settings/notifications`
-- 兩個 toggle switch：「新查詢通知」、「跟進中客戶回覆通知」
+- 兩個 toggle switch：New conversation、Reply on a conversation I follow
 - Toggle 風格：簡約 pill switch，開啟時 accent 色
 - iOS 未安裝 PWA：頂部顯示提示卡（`--accent-subtle` 底）：
   「想收到通知？請用 Safari 分享 → 加至主畫面」

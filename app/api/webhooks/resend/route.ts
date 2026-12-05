@@ -1,5 +1,8 @@
+import { after } from 'next/server';
 import { Resend } from 'resend';
 import { parseInbound } from '@/lib/email/parse-inbound';
+import { runJobs } from '@/lib/jobs/run';
+import { junkSkipReason } from '@/lib/email/junk-store';
 import { decideInbound } from '@/lib/email/skip-inbound';
 import { resendConfig } from '@/lib/email/resend-config';
 import { createAdminClient } from '@/lib/supabase/admin';
@@ -82,6 +85,9 @@ export async function POST(request: Request) {
   });
   if (decision.action === 'skip') return Response.json({ ok: true, skipped: decision.reason });
 
+  const junk = await junkSkipReason(decision.fromAddress, `${email.subject ?? ''}\n${email.text ?? ''}`);
+  if (junk) return Response.json({ ok: true, skipped: junk });
+
   const admin = createAdminClient();
   const { data: mailboxes, error: mailboxError } = await admin
     .from('mailboxes')
@@ -111,5 +117,8 @@ export async function POST(request: Request) {
     return Response.json({ error: 'Could not store the message' }, { status: 500 });
   }
 
+  after(() => {
+    runJobs().catch(() => undefined);
+  });
   return Response.json({ ok: true });
 }

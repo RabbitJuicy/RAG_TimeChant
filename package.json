@@ -7,6 +7,8 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "node --experimental-strip-types --test lib/ai/chunk-knowledge.test.ts lib/ai/draft-rules.test.ts lib/ai/drive-monday.test.ts lib/email/skip-inbound.test.ts lib/email/junk-rules.test.ts && npx tsx --test lib/email/parse-inbound.test.ts",
+    "test:system": "npx tsx scripts/system-check.ts",
     "format": "prettier --write ."
   },
   "dependencies": {

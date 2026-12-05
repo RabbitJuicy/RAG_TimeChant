@@ -9,7 +9,7 @@
 > v2.2 修訂：系統名 **TimeChant RAG**。保留下來的客人信全部在本平台回覆，用來睇同事回覆效率，亦方便大家共用一個平台管理。Gmail 只負責把信轉寄入來，同事不要在 Gmail 回覆。寄件人必須是 Resend 已驗證的域名，`gmail.com` 不能做寄件人。社交媒體、中文、宣傳信不入庫。
 
 > ## ⚠️ 畀 Cursor / Claude Code 嘅最高指令
-> 1. **嚴格按照文件執行。** 文件之間如有衝突：技術細節以 `02` 為準，視覺以 `03` 為準。
+> 1. **嚴格按照文件執行。** 文件之間如有衝突：技術細節以 `02` 為準，視覺以 `03` 為準。同 `PROGRESS.md` 最新決定有衝突時，跟 `PROGRESS.md`。
 > 2. **遇到文件冇寫、寫得唔清楚、或者你覺得文件有錯，必須停低問項目擁有人，唔准自己估。**
 > 3. 一次只做一個 Milestone（§7）。做完要等項目擁有人檢查，先可以開始下一個。
 > 4. 唔准加文件冇要求嘅功能（見 §9「範圍外」）。
@@ -40,7 +40,7 @@
 | 角色 | DB 值 | 權限 |
 |---|---|---|
 | **Admin** | `admin` | Staff 全部權限 + 同事管理 + 收件地址管理 + 知識庫管理 + 統計 + AI 健康檢查 + 改派他人跟進中嘅對話 |
-| **Staff**（CS / Sales） | `staff` | 睇所有對話、接手、放手、回覆、改草稿、加備註、標記完成、改自己嘅通知設定 |
+| **Staff**（CS / Sales） | `staff` | 睇所有對話、用同事名掣交一封信、回覆、改草稿、加備註、標記完成、改自己嘅通知設定 |
 
 - 冇公開註冊。所有帳戶由 Admin 邀請建立。
 - 只用電郵密碼登入。登入頁冇 GitHub 掣。公開註冊保持關閉。
@@ -81,19 +81,21 @@
 
 ### 4.2 對話狀態（全系統只有呢三個）
 
-| DB 值 | 中文（UI 顯示） | 意思 |
+| DB 值 | 畫面（英文） | 意思 |
 |---|---|---|
-| `unassigned` | 待接手 | 新對話，未有人跟 |
-| `in_progress` | 跟進中 | 有同事接手咗（`assigned_to` 必須有值） |
-| `closed` | 已完成 | 處理完 |
+| `unassigned` | Unassigned | 新對話，未有人跟 |
+| `in_progress` | Assigned | 有同事跟（`assigned_to` 必須有值） |
+| `closed` | Closed | 處理完 |
+
+分類值在資料庫用繁體：產品查詢、報價請求、投訴、技術支援、其他。畫面顯示英文：Product enquiry、Quote request、Complaint、Technical support、Other。
 
 **狀態變化規則：**
 - 新 email 開新對話 → `unassigned`
-- 同事撳「接手」→ `in_progress`，`assigned_to` = 自己
-- 「放手」→ `unassigned`，`assigned_to` = null
-- Admin「改派」→ `in_progress`，`assigned_to` = 指定同事
+- 睇信、打開詳情，都唔會把睇的人變成跟進人
+- 用該封信上的同事名掣交給一位在職同事 → `in_progress`，`assigned_to` = 該同事。一次只交一封信
+- 別人已經跟進時，只有 Admin 可以再交給另一位同事
 - 「標記完成」→ `closed`
-- 寄出回覆**唔會**自動改狀態。如果對話仲係 `unassigned`，寄出時自動接手。
+- 寄出一封仍是 `unassigned` 的信，會不會自動變成跟進人：**未決定**。未確認前不准新寫自動接手
 - **已完成嘅對話收到客戶新回覆 → 自動重開**：原負責人仲在職就變 `in_progress`，否則變 `unassigned`
 - 「已回覆 / 等客戶回覆」唔係狀態，係由最後一封訊息嘅方向（`last_message_direction`）推算出嚟
 
@@ -105,6 +107,7 @@
 - 客戶寄信去公司嘅收件地址 → Resend 收信 → call 我哋嘅 webhook
 - 公司已有的 Gmail 或其他郵箱，用轉寄把信交入 Resend。程式不登入那個郵箱，也不用 POP3
 - 社交媒體、中文（主旨或內文有漢字）、宣傳信不入庫
+- 同事睇完一封信，可以撳 Block as junk，擋住那個寄件地址之後再寄來的信。Admin 可以在 Settings 設定 junk keywords。新信的主旨或內文含有任何一個 keyword，都不入庫
 - Webhook 要快：驗證簽名、拎內文、入庫、排 job，然後即刻回 200
 - 去重：用 Resend `email_id` 同 RFC `Message-ID`，兩樣都有 unique constraint
 - 自動歸入對話：靠回覆地址入面嘅對話 ID，或者 `In-Reply-To` / `References` header；都對唔上就開新對話
@@ -119,22 +122,28 @@
 - 唔可以重複寄：撳兩下、網絡 retry 都只會寄一次
 
 ### 5.3 列表 / 詳情
-- 列表：客戶名、主旨、AI 摘要、分類 badge、狀態、負責人、未讀、時間
-- Filter：狀態 / 我跟進中 / 分類 / 收件地址 / 日期 / 關鍵字（支援中文）
-- 詳情：完整 thread、附件、AI 草稿（可編輯）、內部備註、處理記錄
+- 畫面用英文。列表欄位：Customer、Conversation、Number、Staff、Waiting
+- 資料夾：Unassigned、Mine、Drafts、Assigned、Closed
+- 詳情：完整 thread、附件、RAG draft（可編輯，人撳 Send 先寄）、同事名掣
 
 ### 5.4 AI 功能（OpenRouter + 國產模型）
 - **分類**：產品查詢 / 報價請求 / 投訴 / 技術支援 / 其他
-- **摘要**：一至兩句，一律用繁體中文，顯示喺列表
-- **草擬回覆**：參考知識庫（RAG），存入 `drafts` 表，等同事修改後先寄
-- **語言**：客戶用英文就用英文回覆；客戶用中文就用**繁體中文正式書面語**（唔用口語）
+- **摘要**：一至兩句，顯示喺列表
+- **草擬回覆**：參考知識庫（RAG），存入 `drafts` 表，等同事修改後先寄。入庫的信是英文，草稿用英文
+- **RAG 搜尋模型**：只用 OpenRouter 的 Qwen embedding，`qwen/qwen3-embedding-8b`。唔用其他 embedding 搜尋知識庫
+- **每週一更新知識庫**：香港時間每週一自動讀 Google Drive 資料夾「AI agent」的產品說明，檢查有冇更新。有更新先重新放入知識庫，並用同一個 Qwen embedding。`01`、`02`、`03`、`PROGRESS` 唔入知識庫。2026-12-05 已加每週一路徑。App 未有 Google Drive 登入，所以未讀到資料夾，亦未重新嵌入
+- **讀信的寫法同內容**：寫回覆之前，AI 要讀這一封信的寫法同內容，以及這段對話裡已有的信
+- **寫回覆的模型**：用平價的 `deepseek/deepseek-v4-flash`，或更新的 DeepSeek。這個模型失敗，先先試後備模型
+- **回覆頁 AI agent**：同事可以寫想點改這份草稿，撳 Write。結果可以 Insert 入草稿，例如一句 `With very best regards,`。人仍然要撳 Send 先寄出。顏色用 `03` §2，唔用外來樣例的紫色。2026-12-05 已放在回覆頁
+- **中文信不入庫**，所以沒有中文回覆流程。客戶寫簡體時回覆用繁體還是簡體，仍然未決定，未決定前不准寫
 - **唔准作資料**：知識庫冇嘅資料，草稿入面要標「[需確認]」
+- **唔准做其他工作**：每封入庫的信先對 Google Drive 的產品說明。對唔到時，草稿只可以寫 `This question is not related to our current matters. Please contact customer service. A customer service member will review it.` 唔再呼叫聊天模型
 - **失敗處理**：AI 失敗唔影響入庫。系統自動試下一個後備 model；全部失敗就由 queue 自動 retry（最多 5 次）。Admin 可以用 `/api/ai/health` 檢查
 
 ### 5.5 團隊協作
 - 睇完一封信之後，用同事名掣把該封信交給一位同事。睇信的人不會自動變成跟進人
 - 同一個收件地址可以有不同同事跟不同的信
-- 接手 / 放手 / 改派（只限 Admin）/ 標記完成
+- 別人已跟進時，只有 Admin 可以再交。標記完成仍在
 - 內部備註（客戶睇唔到）
 - 處理記錄：邊個幾時做咗乜
 
@@ -168,10 +177,10 @@
 | 階段 | 內容 | 完成標準 |
 |---|---|---|
 | **M1** | 專案初始化 + DB migration + Supabase Auth + 邀請同事 + Docker 本地跑 + 代碼放 GitHub | 可以登入，Admin 可以邀請同事，見到空列表。AWS 上線等 image 跑通 |
-| **M2** | 收信 + 寄信 + Queue + threading + 附件（冇 AI） | 真實 email 收得到、回覆得到、客戶再回覆會返同一對話、重複 webhook 唔會重複入庫 |
-| **M3** | 列表 / 詳情 / filter / 接手 / 備註 / 處理記錄 + PWA + Push | CS 日常操作流程行得通，手機收到通知 |
+| **M2** | 收信 + 寄信 + Queue + threading + 附件（冇 AI） | 同一個 webhook 送兩次只入庫一次。主旨或內文有漢字的信不入庫。客戶回覆回到同一個對話 |
+| **M3** | 列表 / 詳情 / filter / 同事名掣交收 / 備註 / 處理記錄 + PWA + Push | 可以打開一封信，交給一位同事，再在手機收到通知。打開信不會把自己變成跟進人 |
 | **M4** | AI 分類 + 摘要 + 草稿 | 新 email 自動出分類同草稿；故意整壞 API key，email 照入 |
-| **M5** | RAG 知識庫 + 統計 Dashboard | 草稿引用知識庫內容；dashboard 出數 |
+| **M5** | RAG 知識庫 + 統計 Dashboard | 知識庫有「開瓶後冷藏 3 日」時，草稿使用這句，不准改數字。知識庫沒有售價時，草稿寫「[需確認]」，不准自己作價。統計頁同知識庫頁等版面，未給之前不算這兩頁完成 |
 | **M6** | 上線 + 監控 + 優化 | Production 上線，`/api/ai/health` 正常，jobs 冇長期 failed |
 
 每個 milestone 嘅細 task 同次序見 `02` §16。
@@ -235,6 +244,6 @@
 - AI 自動寄信、自動回覆
 - 群發 / marketing email
 - Native mobile app（只做 PWA）
-- 多語言 UI（UI 只有繁體中文）
+- 多過一種介面語言（畫面只用英文。分類值在資料庫用繁體，畫面先翻譯）
 - 客戶入口 / 客戶登入
 - Realtime 即時更新（第一版用 refetch 就夠）

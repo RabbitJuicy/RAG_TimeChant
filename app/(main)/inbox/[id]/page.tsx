@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
 import { AssignStaff } from '@/app/(main)/inbox/[id]/assign-staff';
+import { JunkBlock } from '@/app/(main)/inbox/[id]/junk-block';
 import { ReplyComposer } from '@/app/(main)/inbox/[id]/reply-composer';
 import { createAdminClient } from '@/lib/supabase/admin';
 import { requirePageUser } from '@/lib/auth';
@@ -26,7 +27,7 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
   const admin = createAdminClient();
   const { data: conversation } = await admin
     .from('conversations')
-    .select('id, customer_name, customer_email, subject, status, category, assigned_to, mailbox_id')
+    .select('id, customer_name, customer_email, subject, status, category, assigned_to, mailbox_id, is_promotional')
     .eq('id', id)
     .maybeSingle();
 
@@ -97,6 +98,11 @@ export default async function ConversationPage({ params }: { params: Promise<{ i
             </article>
           ))}
         </div>
+        <JunkBlock
+          conversationId={conversation.id}
+          address={conversation.customer_email}
+          blocked={Boolean(conversation.is_promotional)}
+        />
         <AssignStaff
           conversationId={conversation.id}
           staff={staff ?? []}
