@@ -4,7 +4,7 @@
 > 每一日開工之前先讀完 `01-project-overview.md`、`02-technical-requirements.md`、`03-design-requirements.md`，再讀這份檔。先看「目前狀態」、「已決定」、工作日誌最新一日、「下一步」，再做下一日的工作。當日有新決定或做完的功能，同一日寫返呢度。唔好把 API key、密碼、webhook secret 寫入這份檔。
 
 ## 目前狀態
-- 進行中：RAG 知識庫。GitHub `main` 是 `1478bc6`。運行中的 image 同這部電腦的 `reply+` 同每週一檢查檔案相同，知識庫頁同 icon 都在 image 入面。這幾項更新未寫入 `1478bc6`。回信 `reply+{對話 id}` 會保留對話 id。真信測試仍然押後。Lightsail 只剩 TimeChant（新加坡 Zone A，Ubuntu 24.04，1 GB，每月 7 美元，公網 `54.254.142.124`，狀態 Running）。容器 `timechant` 只聽 `127.0.0.1:3000`。主機 nginx 把 80 同 443 轉去容器。`https://54.254.142.124/` 開到登入頁。證書是這個 IP 的 Let's Encrypt，約 6 日，2026-12-15 到期，Certbot 會自動續。現有磁碟加了 1 GB swap，沒有加 Lightsail 收費項目。`www` 仍然指向 `47.128.240.101`，未改 DNS。`freescout` 同佢嘅 static IP `freescout-ip`（`18.142.173.54`）已刪。成本維持這個方案：不升級，自動 snapshot 關，TimeChant 未掛 static IP
+- 進行中：RAG 知識庫。GitHub `main` 是 `1c13391`。運行中的 image `timechant-web:next` 由這次提交建成，包含 Gmail 轉寄入原信箱、`reply+`、每週一檢查、知識庫頁、icon 同 RAG Email System 標題。回信 `reply+{對話 id}` 會保留對話 id。舊 image 保留為 `timechant-web:previous`，舊容器已停、名叫 `timechant-previous`。真信測試仍然押後。Lightsail 只剩 TimeChant（新加坡 Zone A，Ubuntu 24.04，1 GB，每月 7 美元，公網 `54.254.142.124`，狀態 Running）。容器 `timechant` 只聽 `127.0.0.1:3000`。主機 nginx 把 80 同 443 轉去容器。`https://54.254.142.124/` 開到登入頁。證書是這個 IP 的 Let's Encrypt，約 6 日，2026-12-15 到期，Certbot 會自動續。現有磁碟加了 1 GB swap，沒有加 Lightsail 收費項目。`www` 仍然指向 `47.128.240.101`，未改 DNS。`freescout` 同佢嘅 static IP `freescout-ip`（`18.142.173.54`）已刪。成本維持這個方案：不升級，自動 snapshot 關，TimeChant 未掛 static IP
 - 系統名：RAG Email System。登入頁左上、頁首同瀏覽器分頁已改。本地網址 `http://localhost:3000`，`npm run dev` 已停，3000 而家冇程式在聽。上線網址 `https://www.rabbitjuicy.com`（2026-12-01 改為用 www。`n8n` 同 `freescout` 唔改）。程式已在 Lightsail TimeChant 開到登入頁。`www` 未指向這部機
 - 已用 `timechantasia@gmail.com` 登入，睇過收件箱同 Email 頁
 - 示範同事 Ada Chen、Ben Wong、Chloe Lam 已可登入。密碼在 Supabase Auth，原文冇寫入呢份文件。Admin 密碼未改
@@ -92,11 +92,12 @@
 ### 2026-12-13
 **完成咗：**
 - 項目擁有人要把標題同 TimeChant 這個名改為 RAG Email System。登入頁左上、頁首同瀏覽器分頁已改。已在 `https://54.254.142.124/` 睇到登入頁左上同分頁標題都是 RAG Email System。信箱名 Timechant、電郵地址、Lightsail instance 名、GitHub 倉庫名沒有改。沒有改 DNS，沒有改密鑰
+- 項目擁有人要先修 GitHub `main` 仍是舊版本，避免用舊 image 重建後 `timechantasia@gmail.com` 收信中斷。已將運行中的收信、`reply+`、每週一檢查、知識庫頁、icon 同標題推上 `main`，提交 `1c13391`。已用這份程式建成新 image，取代運行中的容器。收信程式包含原 Gmail 收件人。登入頁仍是 RAG Email System，webhook 狀態頁回 200。密鑰沿用主機上已有的設定檔，沒有改密鑰，沒有改 DNS。舊容器已停，名叫 `timechant-previous`
 
 **下一步：**
 - [ ] 其餘 Gmail 信箱未轉寄去 `support@cs.rabbitjuicy.com`：`davidam836344@gmail.com`、`daveecomus@gmail.com`、`davideu836344@gmail.com`、`davidebay836344@gmail.com`。每個都要像 `timechantasia@gmail.com` 一樣轉寄，新信先會入自己那張卡
 - [ ] `www` 仍然指向 `47.128.240.101`。證書只覆蓋 `54.254.142.124`。`n8n`、`freescout` 不准改
-- [ ] GitHub `main` 仍是 `1478bc6`，未包含運行中 image 的 `reply+` 同每週一檢查更新，亦未包含今次標題改名
+- [x] GitHub `main` 是 `1c13391`，運行中的 image 由這次提交建成
 - [ ] 統計 Dashboard 仍然等版面
 
 ### 2026-12-10
