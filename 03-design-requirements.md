@@ -81,12 +81,14 @@
 
 > 2026-11-28 項目擁有人：擺位跟 Help Scout。收件箱總覽用卡片加表格；進入某個收件箱後，左邊係資料夾，中間係信件表。顏色唔改，繼續用 §2。唔做 Help Scout 的 Spam、Scout、Customers。畫面資料夾名用英文：Unassigned、Mine、Drafts、Assigned、Closed。下面的線框為準。
 >
-> 2026-12-01 項目擁有人：登入頁唔再用 `main_.png`。改為左上名稱「TimeChant RAG System」、Welcome back、電郵、密碼、Remember for 30 days、Forgot password、Sign in。顏色仍然用 §2，唔用外來圖的紫色。冇 Sign in with GitHub，冇 Sign up。同日其後刪除橫額首頁，`/` 同 `/login` 都用這個登入表。`main_.png` 唔再出現。
+> 2026-12-01 項目擁有人：登入頁唔再用 `main_.png`。改為左上名稱、Welcome back、電郵、密碼、Remember for 30 days、Forgot password、Sign in。顏色仍然用 §2，唔用外來圖的紫色。冇 Sign in with GitHub，冇 Sign up。同日其後刪除橫額首頁，`/` 同 `/login` 都用這個登入表。`main_.png` 唔再出現。
+>
+> 2026-12-13 項目擁有人：登入頁左上、頁首同瀏覽器分頁的名稱改為「RAG Email System」。
 
 ### Desktop（≥1024px）
 ```
 ┌──────────────────────────────────────────────────────────┐
-│  Top bar：TimeChant RAG · Inboxes · Settings             │
+│  Top bar：RAG Email System · Inboxes · Settings          │
 ├──────────┬───────────────────────────────────────────────┤
 │ Folders  │  Customer · Conversation · Number · Staff · Waiting │
 │ Unassigned│                                               │
@@ -109,7 +111,7 @@
 
 ### 6.1 `/login`
 - 米白全頁，登入表放畫面中間，欄內文字仍然靠左。唔用 `main_.png`
-- 頂部：橙色小標記 +「TimeChant RAG System」
+- 頂部：橙色小標記 +「RAG Email System」
 - 標題「Welcome back」，下面一行「Please enter your details」
 - 輸入框：白色底、1px border、focus 時 border 變 accent。標籤係 Email address、Password
 - 同一行：Remember for 30 days，右邊 Forgot password（accent 字）。撳 Forgot password 只顯示「Please contact an administrator to request a new password」，唔寄重設信
@@ -133,7 +135,8 @@
 - **Junk mail**：信的下方有 Block as junk。先問一次，確認掣用 danger 色。擋住的是這個寄件地址，之後同一地址不再入收件箱
 - **Hand to a colleague**：accent 細字標題。下面一行 Followed by，未有人跟就寫 nobody yet。每位在職同事一個名掣。撳名先交這一封。打開這頁不會把閱讀的人變成跟進人。冇「接手」或「放手」掣
 - **RAG draft**：accent 細字標題，左邊用項目擁有人提供的對話框「Ai」圖（右上兩粒星，唔用 emoji，唔用手畫代替）。內容可編輯。人睇完先撳 Send。Send 是 accent 主按鈕。未撳 Send 不會寄出
-- Email 頁用項目擁有人 2026-12-05 提供的收件總覽：每個啟用信箱一張卡，下面是 Inbox Name、Address、Unassigned、Mine、Assigned。顏色仍用 `03` §2。數字是本系統已入庫的信，唔抄舊系統的數字。知識庫頁同統計 Dashboard 的其他版面仍然等項目擁有人給版面
+- Email 頁用項目擁有人 2026-12-05 提供的收件總覽：每個啟用信箱一張卡，下面是 Inbox Name、Address、Unassigned、Mine、Assigned。顏色仍用 `03` §2。數字是本系統已入庫的信，唔抄舊系統的數字
+- **知識庫頁** `/admin/knowledge`（2026-12-05 項目擁有人要代理自己定版面）：只限 Admin。標題 Knowledge。上面一張白卡「Add a source」：來源名稱、貼上文字、`.txt` 或 `.md` 檔（最大 2 MB）、accent 掣 Add to knowledge。有檔就用檔，不用貼上的文字。下面一張表：Source、Added、Sections。Delete 先問一次，確認掣先用 danger。空列表置中「No sources yet」。統計 Dashboard 的其他版面仍然等版面
 
 ### 6.4 `/admin/staff`
 - 簡單表格：名稱 / Email / Role / 狀態 / 操作
@@ -169,7 +172,7 @@
 
 ## 9. PWA 視覺
 
-- App icon：米白底 + 公司 logo / accent 色簡約圖案（提供 192 / 512 / maskable）
+- App icon：2026-12-06 項目擁有人提供的橙色圓角方塊同筆。檔案係 `public/icons/icon-192.png`、`icon-512.png`，以及米白底的 `icon-maskable-512.png`。唔用 `main_.png`
 - Splash screen 背景色 = `--bg-primary` (#FAF9F5)
 - theme_color = #FAF9F5（令手機 status bar 融入）
 - 「加至主畫面」教學 banner：底部浮出卡，附簡單圖示步驟，可關閉（localStorage 記住）

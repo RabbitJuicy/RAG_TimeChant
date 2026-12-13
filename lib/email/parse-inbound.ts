@@ -16,6 +16,22 @@ function headerValue(headers: Record<string, string>, name: string) {
   return found?.[1]?.trim() ?? '';
 }
 
+function headerAddresses(value: string) {
+  return value.split(/[\s,]+/).flatMap((part) => {
+    const parsed = parseAddress(part.trim());
+    return parsed ? [stripPlus(parsed.address)] : [];
+  });
+}
+
+function matchMailbox(mailboxes: MailboxMatch[], addresses: string[], skipDomain?: string) {
+  for (const address of addresses) {
+    if (skipDomain && address.endsWith(`@${skipDomain}`)) continue;
+    const found = mailboxes.find((box) => box.address.toLowerCase() === address);
+    if (found) return found;
+  }
+  return null;
+}
+
 export function parseInbound(input: {
   from: InboundDecision & { action: 'accept' };
   to: string[];
@@ -33,17 +49,25 @@ export function parseInbound(input: {
 }) {
   const headers = input.headers ?? {};
   const domain = input.inboundDomain.toLowerCase();
-  const addresses = [...input.to, ...input.cc].flatMap((value) => {
+  const received = [...input.to, ...input.cc].flatMap((value) => {
     const parsed = parseAddress(value);
-    return parsed ? [stripPlus(parsed.address)] : [];
+    return parsed ? [parsed.address] : [];
   });
+  const addresses = received.map((address) => stripPlus(address));
 
-  const hint = addresses.find((address) => address.startsWith('reply+') && address.endsWith(`@${domain}`));
+  const hint = received.find((address) => address.startsWith('reply+') && address.endsWith(`@${domain}`));
   const hintId = hint?.slice('reply+'.length, hint.lastIndexOf('@')) ?? '';
   const conversationHint = UUID.test(hintId) ? hintId : null;
 
+  const headerRecipients = [
+    headerValue(headers, 'to'),
+    headerValue(headers, 'cc'),
+    headerValue(headers, 'delivered-to'),
+    headerValue(headers, 'x-forwarded-for'),
+  ].flatMap(headerAddresses);
   const mailbox =
-    input.mailboxes.find((box) => addresses.includes(box.address.toLowerCase())) ??
+    matchMailbox(input.mailboxes, headerRecipients, domain) ??
+    matchMailbox(input.mailboxes, addresses) ??
     input.mailboxes.find((box) => box.is_default) ??
     null;
 

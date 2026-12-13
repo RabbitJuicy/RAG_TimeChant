@@ -1,20 +1,21 @@
  # PROGRESS.md — 開發進度記錄
 
-> 最後更新：2026-12-05
+> 最後更新：2026-12-13
 > 每一日開工之前先讀完 `01-project-overview.md`、`02-technical-requirements.md`、`03-design-requirements.md`，再讀這份檔。先看「目前狀態」、「已決定」、工作日誌最新一日、「下一步」，再做下一日的工作。當日有新決定或做完的功能，同一日寫返呢度。唔好把 API key、密碼、webhook secret 寫入這份檔。
 
 ## 目前狀態
-- 進行中：RAG 知識庫。代碼已推上 `RabbitJuicy/RAG_TimeChant` 的 `main`，提交 `b0a9801`。真信測試仍然押後。未上 AWS
-- 系統名：TimeChant RAG。本地網址 `http://localhost:3000`，而家由 Docker 開住登入頁。之前的 `npm run dev` 已停，因為 3000 只可以一個用。上線網址 `https://www.rabbitjuicy.com`（2026-12-01 改為用 www。`n8n` 同 `freescout` 唔改）。未上 AWS
+- 進行中：RAG 知識庫。GitHub `main` 是 `1478bc6`。運行中的 image 同這部電腦的 `reply+` 同每週一檢查檔案相同，知識庫頁同 icon 都在 image 入面。這幾項更新未寫入 `1478bc6`。回信 `reply+{對話 id}` 會保留對話 id。真信測試仍然押後。Lightsail 只剩 TimeChant（新加坡 Zone A，Ubuntu 24.04，1 GB，每月 7 美元，公網 `54.254.142.124`，狀態 Running）。容器 `timechant` 只聽 `127.0.0.1:3000`。主機 nginx 把 80 同 443 轉去容器。`https://54.254.142.124/` 開到登入頁。證書是這個 IP 的 Let's Encrypt，約 6 日，2026-12-15 到期，Certbot 會自動續。現有磁碟加了 1 GB swap，沒有加 Lightsail 收費項目。`www` 仍然指向 `47.128.240.101`，未改 DNS。`freescout` 同佢嘅 static IP `freescout-ip`（`18.142.173.54`）已刪。成本維持這個方案：不升級，自動 snapshot 關，TimeChant 未掛 static IP
+- 系統名：RAG Email System。登入頁左上、頁首同瀏覽器分頁已改。本地網址 `http://localhost:3000`，`npm run dev` 已停，3000 而家冇程式在聽。上線網址 `https://www.rabbitjuicy.com`（2026-12-01 改為用 www。`n8n` 同 `freescout` 唔改）。程式已在 Lightsail TimeChant 開到登入頁。`www` 未指向這部機
 - 已用 `timechantasia@gmail.com` 登入，睇過收件箱同 Email 頁
 - 示範同事 Ada Chen、Ben Wong、Chloe Lam 已可登入。密碼在 Supabase Auth，原文冇寫入呢份文件。Admin 密碼未改
-- 啟用中的信箱有 11 個。原本三個仍然在：`timechantasia@gmail.com`（Timechant，預設）、`sales@cs.rabbitjuicy.com`（Sales）、`support@cs.rabbitjuicy.com`（Support）。2026-12-05 按項目擁有人的總覽圖加入：`davidam836344@gmail.com`、`daveecomus@gmail.com`、`support@timechant.com`、`davideu836344@gmail.com`、`support@daweecom.com`、`er3@timechant.helpscoutapp.com`、`info@nyswwatch.com`、`davidebay836344@gmail.com`。Email 頁會列出全部，包括 `@cs.rabbitjuicy.com`。五封示範信已在收件箱。Gmail 仍未轉寄，新地址的數字是 0
-- Resend API key 已在 Email 頁，狀態 Set。名稱係 `TimeChant RAG send`，權限係 Sending access，只限 `cs.rabbitjuicy.com`。Webhook secret 仍然 Not set。Webhook 網址係 `http://localhost:3000/api/webhooks/resend`，外面送唔入來
-- `cs.rabbitjuicy.com` 已在 Resend，區域 `ap-northeast-1`，狀態 verified。DKIM、SPF、`rsend.cs`、收信 MX 都已核實。`freescout`、`n8n`、`@`、`www` 四條 A 未改。`rabbitjuicy.com` 的 MX 未動
-- 真信測試未做。Gmail 未轉寄去 Resend。項目擁有人 2026-12-01 把 GitHub 同真信測試押後，先做 RAG 知識庫
-- RAG 知識庫的上載、列表、刪除已接上。回覆草稿已接上知識庫。2026-12-02 已放入 Google Drive「AI agent」的 15 份產品說明。頁面未做，等版面。`OPENROUTER_API_KEY` 已填。試過一次 embedding，回傳 1024 維。原文冇寫入呢份文件
-- 回覆頁已有 Write 同 Insert。「RAG draft」左邊用項目擁有人提供的對話框「Ai」圖，右上兩粒星。同事寫想點改草稿，結果先放入草稿，仍然要撳 Send 先寄出。搜尋鎖住 Qwen embedding。寫信先用 DeepSeek v4。每週一讀 Google Drive 的路徑已加，app 未有 Google Drive 登入，所以未讀到資料夾
+- 啟用中的信箱有 11 個。原本三個仍然在：`timechantasia@gmail.com`（Timechant，預設）、`sales@cs.rabbitjuicy.com`（Sales）、`support@cs.rabbitjuicy.com`（Support）。2026-12-05 按項目擁有人的總覽圖加入：`davidam836344@gmail.com`、`daveecomus@gmail.com`、`support@timechant.com`、`davideu836344@gmail.com`、`support@daweecom.com`、`er3@timechant.helpscoutapp.com`、`info@nyswwatch.com`、`davidebay836344@gmail.com`。Email 頁會列出全部，包括 `@cs.rabbitjuicy.com`。五封示範信已在收件箱。2026-12-09 `timechantasia@gmail.com` 已開啟轉寄，Gmail 收件箱顯示會把郵件轉寄到 `support@cs.rabbitjuicy.com`。確認信已到 Resend，主旨是中文，沒有入庫。五封英文測試已入 `timechantasia@gmail.com` 的 Unassigned，最新一封是「TimeChant forwarding test 5」。寄件人仍然是 `support@cs.rabbitjuicy.com`，因為測試信是由這個地址寄出。Gmail 仍轉寄到 `support@cs.rabbitjuicy.com`，程式按信頭的原收件人放入 Gmail 信箱
+- Resend API key 已在 Email 頁，狀態 Set。2026-12-09 收信用的新密鑰名稱係 `TimeChant RAG inbound`，權限係 full access，已寫入容器設定檔同主機啟動環境檔。舊密鑰 `TimeChant RAG send` 仍然在，權限係 Sending access，只限 `cs.rabbitjuicy.com`，app 不再用它收信。Webhook secret 已是 Set。Resend 有一個啟用中的 webhook，事件 `email.received`，網址 `https://54.254.142.124/api/webhooks/resend`。Supabase 沒有 `integration_settings` 表，密鑰存在容器的設定檔同主機的啟動環境檔。原文沒有寫入這份文件
+- `cs.rabbitjuicy.com` 已在 Resend，區域 `ap-northeast-1`，狀態 verified。DKIM、SPF、`rsend.cs`、收信 MX 都已核實。帳戶而家是免費限額：網域 1 / 3，每日 0 / 100，每月 0 / 3000。`freescout`、`n8n`、`@`、`www` 四條 A 未改。`rabbitjuicy.com` 的 MX 未動
+- 2026-12-09 英文測試已由 Gmail 轉寄回到 `support@cs.rabbitjuicy.com`，並已入庫。項目擁有人 2026-12-01 把 GitHub 押後。統計 Dashboard 仍然等版面
+- RAG 知識庫的上載、列表、刪除已接上。回覆草稿已接上知識庫。2026-12-02 已放入 Google Drive「AI agent」的 15 份產品說明。知識庫頁已有 `/admin/knowledge`。統計 Dashboard 仍然等版面。`OPENROUTER_API_KEY` 已填。試過一次 embedding，回傳 1024 維。原文冇寫入呢份文件
+- 回覆頁已有 Write 同 Insert。「RAG draft」左邊用項目擁有人提供的對話框「Ai」圖，右上兩粒星。同事寫想點改草稿，結果先放入草稿，仍然要撳 Send 先寄出。搜尋鎖住 Qwen embedding。寫信先用 DeepSeek v4。每週一檢查已接上 Google Drive。第一次只記錄 15 份產品說明的修改時間，沒有重新嵌入。2026-12-08 核實：同一份金鑰在 TimeChant 主機，容器以只讀掛載讀到這個檔。金鑰沒有寫進 image
 - 同事睇完一封信可以撳 Block as junk，擋住那個寄件地址。Admin 可以在 Settings 設定 junk keywords。新信含有任何一個 keyword 都不入收件箱
+- 寄出一封仍是 Unassigned 的信，寄件人變成跟進人。睇信仍然唔會自動變成跟進人。知識庫頁已有 `/admin/knowledge`，統計 Dashboard 仍然等版面
 
 ## 里程碑總覽
 - [ ] M1 初始化 + DB + Auth + Docker + GitHub（進行中）
@@ -49,35 +50,135 @@
 - 當日有進展必須寫入 `PROGRESS.md`，唔好等再提醒。原因：項目擁有人 2026-12-01 指定。收工時 hook 會再提醒一次。密鑰只寫已填或未填
 - App 公開網址係 `https://www.rabbitjuicy.com`。收信域仍然係 `cs.rabbitjuicy.com`。本地開發仍然用 `http://localhost:3000`。`n8n` 同 `freescout` 唔改。原因：項目擁有人 2026-12-01 先揀 `app.rabbitjuicy.com`，同日改為 www，因為 n8n 每日要用
 - 上 AWS 之前先做好 RAG。原因：項目擁有人 2026-12-01 指定。同日再決定：客人信可以經 OpenRouter 交國產模型；聊天用 DeepSeek，失敗再試 Qwen 同 GLM；搜尋用 Qwen embedding；而家先做知識庫，GitHub 同真信測試押後；知識庫頁面等版面，先做上載、列表、刪除
-- `01`、`02`、`03` 同 `PROGRESS.md` 衝突時跟 `PROGRESS.md`。畫面用英文，分類值在資料庫用繁體。交收用同事名掣，睇信不自動變成跟進人。中文信不入庫，沒有中文回覆流程。寄出未跟進的信會不會自動接手，仍未決定。原因：2026-12-01 對齊三份文件，避免代理估錯
+- `01`、`02`、`03` 同 `PROGRESS.md` 衝突時跟 `PROGRESS.md`。畫面用英文，分類值在資料庫用繁體。交收用同事名掣，睇信不自動變成跟進人。中文信不入庫，沒有中文回覆流程。原因：2026-12-01 對齊三份文件，避免代理估錯
+- 客戶寫簡體時，回覆用繁體同英文，不用簡體。中文信仍然不入庫，所以仍未寫中文回覆程式。入庫信的草稿仍然用英文。原因：項目擁有人 2026-12-06 指定
+- 2026-12-07 開工先出未完成表，當日完成遺漏並部署。回信畫面已經可以寄出。知識庫同信箱這些資料可以部署後在畫面加上。`reply+` 程式必須包含在這次部署。客人回信入庫要有 webhook secret、公網網址同 Gmail 轉寄，這三樣不是畫面資料。原因：項目擁有人 2026-12-06 指定
+- 新的 AWS 位置名叫 `TimeChant-rabbitjuicy`。ECR repository 用小寫 `timechant-rabbitjuicy`。用 App Runner 跑 Docker image，端口 3000。不准開在 `n8n-rabbitjuicy` 上面，亦不准改 `n8n`、`freescout`、`www` 的現有地址。原因：項目擁有人 2026-12-06 指定這個名字。同日其後改為 Lightsail，見下一條
+- 部署改用 Lightsail，區域新加坡。新 instance 名叫 TimeChant，用來取代畫面上的 `freescout`（Ubuntu，1 GB RAM，2 vCPU，40 GB，Running，公網 `18.142.173.54`）。2026-12-06 已建立：Ubuntu 24.04 LTS，方案每月 7 美元（1 GB RAM，2 vCPU，40 GB），雙棧，新加坡 Zone A，公網 `54.254.142.124`，私網 `172.26.13.159`。建立時狀態 Starting。程式未放上去。`n8n-rabbitjuicy` 仍然不准用。DNS 未改。`freescout` 原本要等登入頁開到先刪；同日項目擁有人改為即刻刪。instance `freescout` 同 static IP `freescout-ip`（`18.142.173.54`）已刪。原因：項目擁有人 2026-12-06 指定刪除並取代，其後為咗平啲而即刻刪
+- 成本保持低。TimeChant 維持每月 7 美元，不升級。自動 snapshot 保持關閉。未掛 static IP。static IP 只可以在掛上 instance 的同一刻建立，建立後唔好留空，留空會另外收費。唔加 load balancer、額外磁碟或其他 instance。Docker 係免費軟件，不另收費。2026-12-06 項目擁有人其後叫即刻刪 `freescout`。instance 同 static IP `freescout-ip` 已刪，之後 Lightsail 只剩 TimeChant 一部。本月已用過的鐘數仍然計費。`n8n` 唔郁。2026-12-08 項目擁有人指定 Resend 唔升級，留在免費方案：3 個網域、每日 100、每月 3000。原因：項目擁有人 2026-12-06 指定成本要低，並叫即刻刪 FreeScout。2026-12-08 再指定唔付費
 - 項目文件備份放 Google Drive 資料夾「AI agent」：`https://drive.google.com/drive/folders/1kjSBae0f4Yl74tKmhLt4dMrYql4hZYEq`。只放 `01`、`02`、`03`、`PROGRESS.md`。密鑰不放上去。原因：項目擁有人 2026-12-01 指定這個連結
 - 每封入庫的信先對 Google Drive 放進知識庫的產品說明。一段都對唔到時，唔再呼叫聊天模型，草稿只可以寫 `This question is not related to our current matters. Please contact customer service. A customer service member will review it.` 不准加字。已對到說明但缺少價錢、規格、交貨期或政策，仍然用 `[需確認]`。草稿仍然要人撳 Send 先寄出。原因：項目擁有人 2026-12-04 指定，避免客人叫 AI 做其他事。2026-12-03 的舊英文句已取代
 - 公司不賣果汁。Google Drive「AI agent」的 RAG 資料是產品說明，沒有果汁。收件箱那句 3 days 來自之前加的測試句，不是 Drive。原因：項目擁有人 2026-12-03 更正
 - Settings 只在已經係 Admin 時顯示 Staff 連結，去 `/admin/staff`。唔加第二個登入表。Staff 角色睇唔到這個連結，直接開 `/admin/staff` 仍然送回收件箱。原因：項目擁有人 2026-12-03 揀呢個做法
-- RAG 搜尋只用 OpenRouter 的 Qwen embedding：`qwen/qwen3-embedding-8b`。程式會拒絕其他 embedding。香港時間每週一自動讀 Google Drive「AI agent」的產品說明，有更新先重新嵌入。`01`、`02`、`03`、`PROGRESS` 唔入知識庫。每週一路徑已加，但 app 未有 Google Drive 登入，所以未讀到資料夾。原因：項目擁有人 2026-12-05 指定
+- RAG 搜尋只用 OpenRouter 的 Qwen embedding：`qwen/qwen3-embedding-8b`。程式會拒絕其他 embedding。香港時間每週一自動讀 Google Drive「AI agent」的產品說明，有更新先重新嵌入。`01`、`02`、`03`、`PROGRESS` 唔入知識庫。2026-12-05 已用服務帳戶 Monday Drive 只讀接上，資料夾已共用為檢視者。第一次檢查記錄了 15 份說明的修改時間，沒有重新嵌入。原因：項目擁有人 2026-12-05 指定
 - 寫回覆之前，AI 要讀該封信的寫法同內容，以及這段對話已有的信。這句已寫入寫回覆指示。寫回覆用 `deepseek/deepseek-v4-flash` 或更新的 DeepSeek，失敗先先試後備模型。原因：項目擁有人 2026-12-05 指定
 - 回覆頁已有 AI agent：同事寫想點改草稿，撳 Write，再 Insert 入草稿。人仍然要撳 Send 先寄出。顏色用 `03` §2，唔用外來樣例的紫色。「RAG draft」左邊用項目擁有人提供的對話框「Ai」圖，右上兩粒星，唔用手畫代替。原因：項目擁有人 2026-12-05 指定
 - 垃圾郵件有兩個擋法。同事睇完一封信可以撳 Block as junk，之後同一個寄件地址不再入收件箱。Admin 在 Settings 設定 junk keywords，新信的主旨或內文含有任何一個 keyword 都不入庫。原因：項目擁有人 2026-12-05 指定
 - Email 頁顯示全部啟用信箱，每個一張卡，下面有 Inbox Name、Address、Unassigned、Mine、Assigned。顏色用 `03` §2。數字是本系統已入庫的信，唔抄舊系統的數字。圖入面八個地址已加入，連同原本三個，共 11 個。原因：項目擁有人 2026-12-05 指定這頁要讓那些 email 可以入系統
+- 寄出一封仍是 Unassigned 的信，撳 Send 的同事變成跟進人。睇信仍然唔會自動變成跟進人。寄信路徑本來已經把 `assigned_to` 設為寄件同事，今次冇加新程式。原因：項目擁有人 2026-12-05 確認
+- 知識庫頁由代理按 `03` §2 定版面：`/admin/knowledge`，只限 Admin。上面加來源，下面列表有名稱、日期、段數，刪除前先確認。統計 Dashboard 仍然等版面。原因：項目擁有人 2026-12-05 要代理自己交版面
+- 寄去一個已加入的 Gmail 信箱、再由 Gmail 轉去 `cs.rabbitjuicy.com` 的信，入該 Gmail 信箱，不入轉寄目的地。直接寄去 `support@` 或 `sales@` 的信仍然入該地址。客人信在本系統顯示客人自己的地址，好似直接入統一郵件。每個已加入的信箱都用同一做法。原因：項目擁有人 2026-12-10 指定
+- 畫面標題同系統名改為 RAG Email System。登入頁左上、頁首同瀏覽器分頁都用這個名。信箱名 Timechant、電郵地址、Lightsail instance 名、GitHub 倉庫名不改。原因：項目擁有人 2026-12-13 指定
 
 ## 缺漏資料（要項目擁有人填）
 
 未填都唔阻擋已做完的畫面。真信測試之前要有 Resend、公網網址同 Gmail 轉寄。M4 AI 之前要有私隱決定。Resend 兩條密鑰在 Email 頁儲存。其他密鑰只放 `.env`，唔好寫入呢份文件。
 
-- [x] App 公開網址：`https://www.rabbitjuicy.com`（2026-12-01 確認，同日由 `app.rabbitjuicy.com` 改過嚟。本地仍然係 `http://localhost:3000`。`www` 已有 A 紀錄 `47.128.240.101`，HTTPS 打唔通，TimeChant RAG 未放上去）
+- [x] App 公開網址：`https://www.rabbitjuicy.com`（2026-12-01 確認，同日由 `app.rabbitjuicy.com` 改過嚟。本地仍然係 `http://localhost:3000`。`www` 的 A 紀錄仍然係 `47.128.240.101`。2026-12-08 登入頁已在 TimeChant 公網 `http://54.254.142.124/` 開到。`www` 未改）
 - [x] 收信 subdomain：`cs.rabbitjuicy.com`（2026-11-29 確認）
 - [ ] 收件地址清單：每個地址的 email、寄出顯示名、簽名、邊個 `is_default`
-- [x] 系統名：TimeChant RAG
-- [ ] Logo 檔（唔用 `main_.png`）
-- [ ] 客戶寫簡體時，回覆用繁體（文件預設）定跟簡體
+- [x] 系統名：RAG Email System（2026-12-13 由 TimeChant RAG 改名）
+- [x] Logo 檔：2026-12-06 用項目擁有人提供的橙色圓角方塊同筆做 web app icon。有 192、512，同米白底 maskable。唔用 `main_.png`
+- [x] 客戶寫簡體時，回覆用繁體同英文，不用簡體（2026-12-06）。中文信仍然不入庫，所以仍未寫中文回覆程式
 - [x] 是否接受客戶信件內容經 OpenRouter 交國產模型處理：接受（2026-12-01）。聊天用 DeepSeek，失敗再試 Qwen 同 GLM。搜尋用 Qwen embedding
 - [x] 2026-11-28 的模型問題：不用另找「天文」。沿用上面的 DeepSeek、Qwen、GLM。知識庫頁面仍然等版面
 - [x] 第一個 Admin 的 email：`timechantasia@gmail.com`
 - [x] GitHub：帳號 RabbitJuicy，倉庫 `RAG_TimeChant`（2026-12-01 項目擁有人選定，並要取代倉庫內的代碼）
 - [x] Supabase project：`https://lgohxszuzwaxetjvfwgh.supabase.co`（Lesson8RAG）。API key 只放 `.env`
-- [ ] AWS 帳號開咗未（M1 未用，Docker 本地跑通先接）
+- [x] AWS 帳號：2026-12-06 已用 `ricky9929992`（帳號 `382084375502`）登入主控台，區域新加坡 `ap-southeast-1`。畫面上的 EC2 係 `n8n-rabbitjuicy`（`i-072e2694483caeb7e`，`t3.micro`，Running，公網 `54.169.132.197`）。這是 n8n 的機器，TimeChant RAG 不准放上去。這部電腦的 AWS CLI 同 `.env` 的 AWS 登入仍然未有
 
 ## 工作日誌
+
+### 2026-12-13
+**完成咗：**
+- 項目擁有人要把標題同 TimeChant 這個名改為 RAG Email System。登入頁左上、頁首同瀏覽器分頁已改。已在 `https://54.254.142.124/` 睇到登入頁左上同分頁標題都是 RAG Email System。信箱名 Timechant、電郵地址、Lightsail instance 名、GitHub 倉庫名沒有改。沒有改 DNS，沒有改密鑰
+
+**下一步：**
+- [ ] 其餘 Gmail 信箱未轉寄去 `support@cs.rabbitjuicy.com`：`davidam836344@gmail.com`、`daveecomus@gmail.com`、`davideu836344@gmail.com`、`davidebay836344@gmail.com`。每個都要像 `timechantasia@gmail.com` 一樣轉寄，新信先會入自己那張卡
+- [ ] `www` 仍然指向 `47.128.240.101`。證書只覆蓋 `54.254.142.124`。`n8n`、`freescout` 不准改
+- [ ] GitHub `main` 仍是 `1478bc6`，未包含運行中 image 的 `reply+` 同每週一檢查更新，亦未包含今次標題改名
+- [ ] 統計 Dashboard 仍然等版面
+
+### 2026-12-10
+**完成咗：**
+- 項目擁有人要再寄一封測試去 `timechantasia@gmail.com`。已由 `support@cs.rabbitjuicy.com` 寄「TimeChant forwarding test 3」。Resend 顯示已送達。香港時間 19:53 轉寄回到 `support@cs.rabbitjuicy.com`。Webhook 回 200。資料庫有這封 inbound，狀態 unassigned，信箱是 Support。`timechantasia@gmail.com` 那張卡仍然是 0。沒有改密鑰，沒有改 DNS
+- 項目擁有人要寄去 `timechantasia@gmail.com` 的信出現在該卡。已改收信：信頭的原收件人如果是已加入的 Gmail 信箱，就入該信箱，不入轉寄目的地。已把三封舊測試搬去 `timechantasia@gmail.com`。再寄「TimeChant forwarding test 4」，香港時間 20:05 入該信箱的 Unassigned。收信測試 6 項通過。已重開容器。沒有改 DNS，沒有改密鑰
+- 項目擁有人要再測 `timechantasia@gmail.com`。已寄「TimeChant forwarding test 5」。香港時間 20:09 入該信箱的 Unassigned。沒有改密鑰，沒有改 DNS
+- 項目擁有人要每一封信都好似直接入統一郵件，其餘信箱都要一樣。而家只有 `timechantasia@gmail.com` 開了 Gmail 轉寄。其餘 Gmail 信箱未轉寄。沒有改程式，沒有改 DNS
+- 項目擁有人話系統收不到信，Gmail 仍看得到。已核對資料庫：12 封對話，`timechantasia@gmail.com` 有 5 封 Unassigned，`is_promotional` 是 false。畫面那行 0 同資料不符。收件頁沒有指定資料夾時預設開 Mine，新信在 Unassigned，所以 Mine 是空的。沒有改程式
+
+**下一步：**
+- [ ] 其餘 Gmail 信箱未轉寄去 `support@cs.rabbitjuicy.com`：`davidam836344@gmail.com`、`daveecomus@gmail.com`、`davideu836344@gmail.com`、`davidebay836344@gmail.com`。每個都要像 `timechantasia@gmail.com` 一樣轉寄，新信先會入自己那張卡
+- [ ] `www` 仍然指向 `47.128.240.101`。證書只覆蓋 `54.254.142.124`。`n8n`、`freescout` 不准改
+- [ ] GitHub `main` 仍是 `1478bc6`，未包含運行中 image 的 `reply+` 同每週一檢查更新
+- [ ] 統計 Dashboard 仍然等版面
+
+### 2026-12-09
+**完成咗：**
+- 項目擁有人要開始做下一步。已核實運行中的 image：有 `reply+`、`/admin/knowledge`、每週一 Google Drive 檢查、`icon-192.png`、`icon-512.png`、`icon-maskable-512.png`。`parse-inbound.ts` 同 `drive-monday.ts` 同這部電腦的檔案相同。GitHub `main` 仍然是 `1478bc6`，未包含這兩份檔案的更新。沒有改 DNS，沒有改 Gmail 轉寄
+- 項目擁有人在 Gmail「轉寄及 POP/IMAP 功能」加入 `support@cs.rabbitjuicy.com`。畫面仍顯示要驗證。確認信已到 Resend（香港時間 2026-12-09 22:19），寄件人 `forwarding-noreply@google.com`，主旨是中文。中文信不入庫，所以收件箱看不到這封確認信。已把確認連結交回項目擁有人。轉寄仍未開啟。DNS 未改
+- 項目擁有人要再測。確認連結在這部環境第一次開到 Google 502。用郵件裡的原連結再開，畫面顯示「請確認」，已撳確定。Gmail 顯示成功確認，`timechantasia@gmail.com` 現在可以轉寄至 `support@cs.rabbitjuicy.com`。設定頁仍未選將副本轉寄並儲存。兩封已收信的 webhook 仍是 attempting：app 回 500，`Could not fetch the message`。狀態頁 API key 同 webhook secret 仍是 Set。沒有改密鑰，沒有改 DNS
+- 項目擁有人已選「轉寄外來郵件的副本給」，地址欄顯示縮短的 `support@cs.rabbitjuicy`，並保留 Gmail 副本。撳儲存後 Gmail 顯示「轉寄地址輸入無效：指定的網域無效」。轉寄仍未儲存。`cs.rabbitjuicy.com` 的 MX 仍然是 `receive-apne1.forge.rmta.net`。沒有改 DNS
+- Gmail 收件箱頂部已顯示「系統會將你的郵件轉寄到 support@cs.rabbitjuicy.com」。`timechantasia@gmail.com` 的轉寄已開啟。沒有改 DNS，沒有改密鑰
+- 項目擁有人要再測。已由 `support@cs.rabbitjuicy.com` 寄一封英文測試去 `timechantasia@gmail.com`。Resend 顯示已送達。同一封在香港時間 23:24 轉寄回到 `support@cs.rabbitjuicy.com`。Webhook 仍是 attempting，app 回 500，`Could not fetch the message`。信未入庫。沒有改密鑰
+- 項目擁有人要修全部問題。已新增 full access 密鑰 `TimeChant RAG inbound`，寫入運行中容器的設定檔、主機啟動環境檔，並另存一份設定檔在主機。沒有把原文寫入這份文件，沒有刪舊的 Sending access 密鑰，沒有升級 Resend。重送該封測試的 webhook 回 200。資料庫有 1 封 inbound，主旨 `TimeChant forwarding test`，寄件人 `support@cs.rabbitjuicy.com`。沒有改 DNS，沒有改 GitHub
+- 項目擁有人要再測一次。已由 `support@cs.rabbitjuicy.com` 寄「TimeChant forwarding test 2」去 `timechantasia@gmail.com`。Resend 顯示已送達。香港時間 23:40 轉寄回到 `support@cs.rabbitjuicy.com`。Webhook 狀態 success，app 回 200。資料庫有這封 inbound。沒有改密鑰，沒有改 DNS
+
+**下一步：**
+- [x] Gmail 已把 `timechantasia@gmail.com` 的新郵件轉寄到 `support@cs.rabbitjuicy.com`。英文測試已入庫
+- [x] App 可以取回信件內容。收信用 `TimeChant RAG inbound`。狀態頁 API key 同 webhook secret 仍是 Set
+- [ ] `www` 仍然指向 `47.128.240.101`。證書只覆蓋 `54.254.142.124`。`n8n`、`freescout` 不准改
+- [ ] GitHub `main` 仍是 `1478bc6`，未包含運行中 image 的 `reply+` 同每週一檢查更新
+- [ ] 統計 Dashboard 仍然等版面
+
+### 2026-12-08
+**完成咗：**
+- 項目擁有人問 Google Drive 金鑰應該放上 Lightsail 定放進 Docker。已核實而家的做法：金鑰檔在 TimeChant 主機 `/home/ubuntu/secrets/google-drive.json`，容器 `timechant` 以只讀掛載讀 `/run/secrets/google-drive.json`。環境變數 `GOOGLE_DRIVE_SERVICE_ACCOUNT_FILE` 指向這個容器路徑。容器讀到金鑰檔。這份檔同這部電腦的金鑰檔相同。金鑰沒有寫進 image。今次沒有改檔，亦沒有重開容器
+- 登入頁已在 `http://54.254.142.124/` 開到，見到 TimeChant 同 Welcome back。容器已運行約兩日，80 轉到 3000。`JOBS_SECRET` 在這個容器已填。`www` 仍然指向 `47.128.240.101`。`n8n`、`freescout` 的 A 紀錄未改
+- 項目擁有人要開始填 `JOBS_SECRET`。已再測：沒有密鑰的呼叫回 401。用容器裡的密鑰呼叫 `/api/jobs/run` 回 200，`processed` 是 0。沒有改密鑰，沒有重開容器
+- 項目擁有人要求 `www` 只可以在新位址確認之後才改。已再確認：`http://54.254.142.124/` 回 200，有 TimeChant 同 Welcome back。`https://54.254.142.124/` 連不上。`www` 仍然係 `47.128.240.101`。`n8n` 仍然係 `54.169.132.197`。`freescout` 仍然係 `18.142.173.54`。今次沒有改任何 A 紀錄
+- 項目擁有人要填 webhook secret。Resend 現有 0 個 webhook。向 `http://54.254.142.124/api/webhooks/resend` 建立 `email.received` 被拒絕，原因係網址必須係 HTTPS。沒有建立 webhook，沒有儲存密鑰。狀態頁仍然 Not set。DNS 未改
+- 已在 TimeChant 加 nginx 同這個 IP 的 HTTPS。登入頁在 `https://54.254.142.124/` 開到。已建立 Resend webhook，只訂 `email.received`，網址 `https://54.254.142.124/api/webhooks/resend`。密鑰已存入容器設定檔同主機啟動環境檔。狀態頁 API key 同 Webhook secret 都是 Set。`www` 仍然係 `47.128.240.101`。`n8n` 仍然係 `54.169.132.197`。`freescout` 仍然係 `18.142.173.54`
+- 項目擁有人指出 Resend 免費方案只得 3 個網域。已核實帳戶是免費限額：網域 1 / 3，用緊 `cs.rabbitjuicy.com`。每日 0 / 100，每月 0 / 3000。系統入面 11 個信箱唔係 11 個 Resend 網域
+- 項目擁有人指定唔付費。Resend 留在免費方案，不升級。TimeChant 維持每月 7 美元，不升級。沒有改方案，沒有加新收費項目
+
+**下一步：**
+- [ ] `www` 仍然指向 `47.128.240.101`。新位址的 HTTP 同 HTTPS 登入頁已確認。今次未改 `www`。`n8n`、`freescout` 不准改。這個 HTTPS 證書只覆蓋 IP，未覆蓋 `www`
+- [x] Webhook secret 已填。客人回信入庫仍然要 Gmail 轉寄
+- [ ] Gmail 仍未轉寄去 Resend
+- [ ] 未核實運行中的 image 是否包含 `reply+`、知識庫頁、每週一檢查同 icon，亦未核實 GitHub `main` 是否同一份
+- [ ] 統計 Dashboard 仍然等版面
+
+### 2026-12-06
+**完成咗：**
+- 項目擁有人要盡快修回信 `reply+`。收信解析先保留完整地址，讀出 `reply+{對話 id}` 的對話 id，之後先去掉加號去對信箱。`sales+shop@` 仍然對到 Sales。唔係 UUID 的 `reply+` 仍然唔當對話。收信地址測試 5 項通過。未寄真信
+- 項目擁有人決定：客戶寫簡體時，回覆用繁體同英文，不用簡體。已寫入 `01`、`02` 同本檔。中文信仍然不入庫，所以未寫中文回覆程式。入庫信的草稿仍然用英文
+- 項目擁有人提供 web app icon：橙色圓角方塊同筆。已放入 192、512，同米白底 maskable。登入頁仍然係文字「TimeChant RAG System」，未用 `main_.png`
+- 項目擁有人要再看遺漏，冇問題就明日準備上 AWS。未上。仍然缺：這部電腦冇 AWS CLI，`.env` 冇 AWS 登入，AWS 帳號仍然未填。GitHub `main` 仍然係 `1478bc6`，知識庫頁、每週一檢查、`reply+` 修復、icon 同今日文件未推上。Webhook secret 仍然 Not set。`JOBS_SECRET` 仍然未填。`www` 的 A 紀錄仍然唔係呢個 app，未改 DNS。Google Drive 金鑰只在本機檔，未寫入文件；Docker 建 image 時要排除這個檔。Gmail 仍未轉寄。統計 Dashboard 仍然等版面
+- 項目擁有人指定 2026-12-07 開工先出未完成表，當日完成並部署。回信畫面已經可以寄出，知識庫同信箱可以部署後在畫面加。`reply+` 必須跟這次部署一齊上。客人回信入庫仍然要 webhook secret、公網網址同 Gmail 轉寄
+- 本地 `npm run dev` 已停。`http://localhost:3000` 而家冇程式在聽。停之前 dashboard 仍然開到
+- 項目擁有人已登入 AWS 主控台，帳號 `ricky9929992`（`382084375502`），區域新加坡。唯一的 EC2 係 `n8n-rabbitjuicy`，公網 `54.169.132.197`，狀態 Running。這是 n8n，TimeChant RAG 未放上去，DNS 未改。這部電腦仍然冇 AWS CLI，`.env` 仍然冇 AWS 登入
+- 項目擁有人指定新位置名叫 `TimeChant-rabbitjuicy`。尚未建立。ECR 用 `timechant-rabbitjuicy`，App Runner 用這個名字跑 image，端口 3000。不准用 `n8n-rabbitjuicy`，DNS 未改
+- 項目擁有人已打開新加坡 ECR 首頁。`timechant-rabbitjuicy` 尚未建立。未推 image，未開 App Runner，DNS 未改
+- 項目擁有人打開 Lightsail，要刪除 `freescout`（`18.142.173.54`，新加坡，Running），用 TimeChant 取代。未刪。`n8n` 未動，DNS 未改
+- 已在 Lightsail 新加坡 Zone A 建立 instance `TimeChant`。Ubuntu 24.04 LTS，1 GB RAM，2 vCPU，40 GB，雙棧，每月 7 美元。公網 `54.254.142.124`（未掛 static IP，停止再開可能變）。狀態 Running。防火牆已有 HTTP 80、SSH 22，並加上 HTTPS 443（只限 IPv4）。程式未放上去，登入頁未開。`freescout` 未刪，`n8n` 未動，DNS 未改。自動 snapshot 未開
+- 已用瀏覽器 SSH 登入 TimeChant。已安裝 Docker Engine 29.10.1。程式仍未放上去。項目擁有人要求成本保持低：維持每月 7 美元，不升級，snapshot 保持關，未建立 static IP，未加 load balancer、額外磁碟或其他 instance。`freescout` 未刪，所以 Lightsail 暫時有兩部機。DNS 未改
+- 項目擁有人叫即刻刪 FreeScout，唔再等登入頁。已刪 Lightsail instance `freescout`（新加坡 Zone A）。掛住嘅 static IP `freescout-ip`（`18.142.173.54`）一齊刪，避免拆開之後繼續收費。Networking 已冇 static IP。Instances 只剩 TimeChant（`54.254.142.124`，Running）。`n8n` 未動。DNS 未改，`freescout` 嗰條 A 仍然指向已刪的地址。本月已用過的鐘數仍然計費
+
+**下一步：**
+- [ ] 2026-12-07 開工先出下面這張表，當日完成並部署。`www`、`n8n`、`freescout` 的現有 A 紀錄未確認新伺服器之前不准改
+
+| 項目 | 2026-12-07 要做 | 可否部署後先加 |
+| --- | --- | --- |
+| Lightsail 只剩 `TimeChant`，已裝 Docker。新加坡 Zone A，公網 `54.254.142.124`。程式未放上去。維持每月 7 美元，不升級，snapshot 關，未掛 static IP。`freescout` 同 `freescout-ip` 已刪。`n8n-rabbitjuicy` 不准使用 | 放程式，登入頁開到 | 不可以 |
+| 而家的代碼推上 GitHub，包括 `reply+`、知識庫頁、每週一檢查、icon | 部署必須用這份代碼 | 不可以 |
+| Google Drive 金鑰放進 AWS 執行環境，不寫進 image | 部署時放入 | 不可以 |
+| Webhook secret | 客人回信要入庫就要當日填 | 網站可以先開，但未填就收不到客人回信 |
+| `JOBS_SECRET` | 當日填，否則工作網址繼續拒絕 | 不可以 |
+| `www` 指向新的 AWS 位址 | 新位址確認先改。`n8n`、`freescout` 不准改 | 不可以 |
+| Gmail 轉寄去 Resend | 客人回信要入庫就要當日做 | 網站可以先開，但未轉寄就沒有新回信 |
+| 知識庫新說明、新信箱、顯示名 | 畫面已經可以加 | 可以，部署後再加 |
+| 統計 Dashboard | 仍然等版面，未交就不畫 | 不阻擋這次部署 |
 
 ### 2026-12-05
 **完成咗：**
@@ -90,14 +191,24 @@
 - 已加兩個垃圾郵件擋法。信下方有 Block as junk，確認後擋住那個寄件地址，之後同一地址不再入收件箱。Admin 的 Settings 可以加入 junk keywords，新信含有任何一個 keyword 都不入庫。試過加入再刪除測試 keyword。果汁示範信只開過確認，未真的擋住。關鍵字測試 3 項通過
 - Email 頁改成收件總覽，並加入圖入面八個地址。連同原本三個，11 個信箱都是啟用。`@cs.rabbitjuicy.com` 不再被這頁藏起。撳 1-Amazon US (TimeChant) 會開到該信箱的 Unassigned，而家是 0 封。舊系統那些大數字沒有抄過來。Gmail 仍未轉寄，webhook secret 仍然 Not set
 - 已檢查並推上 GitHub `main`，提交 `b0a9801`。26 項測試通過。回信 `reply+` 測試仍然失敗，未改。`.env` 沒有推上
+- 項目擁有人確認三項。寄出 Unassigned 的信，寄件人會變成跟進人。寄信路徑本來已經咁做，冇加新程式。知識庫頁只回 ok，未附版面，畫面未做。Google Drive 登入同意接上，app 仍然未有登入資料，每週一仍未讀到資料夾
+- 項目擁有人要代理自己交知識庫頁版面。已做 `/admin/knowledge`：Admin 導航有 Knowledge。上面可以貼文字或上載 `.txt` / `.md`，下面列出來源、日期同段數。已睇過現有產品說明列表。刪除只開過確認，撳 Cancel，冇刪除。未上載新檔。統計 Dashboard 仍然等版面
+- 項目擁有人再指定：每一個星期一返 Google Drive「AI agent」睇有冇更新，有更新先重新嵌入。已標在 `01` §5.4。App 仍然未有 Google Drive 登入，未讀到資料夾，亦未重新嵌入
+- 項目擁有人問如果冇缺漏就上 AWS。未上。每週一 Google Drive 仍未讀到資料夾。這部電腦冇 AWS CLI，AWS 帳號仍然未填。`www` 仍然唔係呢個 app。`reply+` 未修。Webhook secret 仍然 Not set。知識庫頁同今日的文件改動未推上 GitHub
+- 項目擁有人要而家接上每週一 Google Drive 檢查。檢查已寫入 app：第一次只記錄修改時間，不重新嵌入；之後只嵌入有改過的產品說明。`01`、`02`、`03`、`PROGRESS` 仍然排除。Google Cloud 要求登入，未建立登入資料，未讀資料夾，未重新嵌入。規劃測試 5 項通過
+- 已用 `timechantasia@gmail.com` 登入 Google Cloud。畫面開住的專案是 `n8n TimeChant shopify`。這個 n8n 專案不使用。下一步要另開 TimeChant RAG 專案，再建立只讀 Google Drive 登入。未讀資料夾，未重新嵌入
+- Google Cloud 已開專案 TimeChant RAG，專案 ID `timechant-rag`。n8n 專案沒有使用。只讀 Google Drive 登入仍然未建立，未讀資料夾，未重新嵌入
+- 已接上 Google Drive。專案 `timechant-rag` 啟用了 Drive API，服務帳戶 Monday Drive 只讀。金鑰檔放在本機，沒有寫入文件，亦沒有提交。資料夾「AI agent」已共用給這個帳戶，角色是檢視者，沒有發通知。第一次檢查記錄了 15 份產品說明的修改時間，嵌入數是 0。`01`、`02`、`03`、`PROGRESS` 沒有入庫。n8n 專案沒有使用，亦沒有開免費試用
+- 項目擁有人再問如果冇缺漏就部署。未部署。Google Drive 已經接上，但仍然缺：這部電腦冇 AWS CLI，`.env` 冇 AWS 登入，AWS 帳號仍然未填。`www` 的 A 紀錄仍然唔係呢個 app，未改 DNS。`reply+` 未修。Webhook secret 仍然 Not set。`JOBS_SECRET` 仍然未填。知識庫頁、每週一檢查同今日文件仍然未推上 GitHub，`main` 最新提交仍然係 `1478bc6`
+- 本地 `npm run dev` 已停。`http://localhost:3000` 而家冇程式在聽
 
 **下一步：**
 - [ ] 修回信的 `reply+` 地址，令對話 id 保留。真信測試同 Gmail 轉寄仍然押後。AWS 仍然在 RAG 之後
 - [x] 同事可以擋寄件地址，Admin 可以設定 junk keywords。未決定前不准新做統計頁
-- [ ] 項目擁有人把 Google Drive 登入接上 app 之後，每週一先讀「AI agent」產品說明，有更新先用 Qwen embedding 重新放入知識庫。`01`、`02`、`03`、`PROGRESS` 唔入知識庫
+- [x] TimeChant RAG 專案 `timechant-rag` 已用服務帳戶 Monday Drive 只讀接上 Google Drive。資料夾「AI agent」已共用為檢視者。第一次檢查記錄了 15 份產品說明的修改時間，沒有重新嵌入。之後每個香港時間星期一只嵌入有改過的檔
 - [x] 在回覆頁加 AI agent：Write 同 Insert。顏色用 `03` §2。人仍然要撳 Send
-- [ ] 項目擁有人提供知識庫頁版面，再做畫面。真信測試同 Gmail 轉寄仍然押後。AWS 仍然在 RAG 之後
-- [ ] 項目擁有人確認：寄出一封仍是 Unassigned 的信，會不會把寄件人變成跟進人。未確認前不准新寫自動接手
+- [x] 知識庫頁版面已由代理按 `03` §2 做好，路徑 `/admin/knowledge`。統計 Dashboard 仍然等版面。真信測試同 Gmail 轉寄仍然押後。AWS 仍然在 RAG 之後
+- [x] 項目擁有人確認：寄出一封仍是 Unassigned 的信，寄件人變成跟進人。寄信路徑已經咁做，冇加新程式
 
 ### 2026-12-04
 **完成咗：**

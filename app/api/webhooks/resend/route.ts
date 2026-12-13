@@ -18,7 +18,7 @@ export async function GET() {
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <title>TimeChant RAG webhook</title>
+  <title>RAG Email System webhook</title>
   <style>
     body { margin: 0; background: #FAF9F5; color: #1F1E1D; font: 15px/1.6 "Segoe UI", "PingFang HK", sans-serif; }
     main { max-width: 520px; margin: 64px auto; padding: 0 16px; }
@@ -32,7 +32,7 @@ export async function GET() {
 <body>
   <main>
     <section>
-      <h1>TimeChant RAG webhook</h1>
+      <h1>RAG Email System webhook</h1>
       <p>This address is working. Opening it in a browser does not receive mail. Resend sends each email here with POST.</p>
       <dl>
         <dt>Resend API key</dt><dd>${key}</dd>

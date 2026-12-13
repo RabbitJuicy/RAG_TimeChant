@@ -9,7 +9,7 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
       <header className="flex h-14 shrink-0 items-center justify-between border-b border-border bg-bg-primary px-4">
         <nav className="flex items-center gap-6 text-[15px]">
           <Link href="/dashboard" className="font-heading text-lg">
-            TimeChant RAG
+            RAG Email System
           </Link>
           <Link href="/dashboard" className="text-text-primary hover:text-accent">
             Inboxes
@@ -20,6 +20,11 @@ export function AppShell({ profile, children }: { profile: Profile; children: Re
           {profile.role === 'admin' ? (
             <Link href="/admin/email" className="text-text-secondary hover:text-text-primary">
               Email
+            </Link>
+          ) : null}
+          {profile.role === 'admin' ? (
+            <Link href="/admin/knowledge" className="text-text-secondary hover:text-text-primary">
+              Knowledge
             </Link>
           ) : null}
           {profile.role === 'admin' ? (

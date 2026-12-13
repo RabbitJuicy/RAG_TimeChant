@@ -4,5 +4,7 @@ node_modules
 .env
 .env.*
 !.env.example
+google-drive-service-account.json
+.data
 npm-debug.log*
 *.md

@@ -1,5 +1,5 @@
 import { timingSafeEqual } from 'node:crypto';
-import { DRIVE_PRODUCT_FOLDER_ID, driveLoginReady, isHongKongMonday } from '@/lib/ai/drive-monday';
+import { syncDriveKnowledge } from '@/lib/ai/drive-sync';
 
 export const runtime = 'nodejs';
 
@@ -16,17 +16,7 @@ export async function POST(request: Request) {
   if (!authorized(request.headers.get('authorization') ?? '', secret)) {
     return Response.json({ error: 'Unauthorized' }, { status: 401 });
   }
-  if (!isHongKongMonday(new Date())) {
-    return Response.json({ ok: true, skipped: 'not_monday', folder: DRIVE_PRODUCT_FOLDER_ID });
-  }
-  if (!driveLoginReady()) {
-    return Response.json(
-      { error: 'Google Drive is not connected to the app, so the Monday product-manual check cannot read the folder' },
-      { status: 503 },
-    );
-  }
-  return Response.json(
-    { error: 'The Monday product-manual update is connected, but reading changed files is not finished' },
-    { status: 503 },
-  );
+  const result = await syncDriveKnowledge();
+  if (!result.ok) return Response.json({ error: result.error }, { status: 503 });
+  return Response.json(result);
 }

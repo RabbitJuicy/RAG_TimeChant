@@ -654,7 +654,7 @@ export async function POST(req: Request) {
 ### 7.1 `POST /api/drafts/[id]/send`
 
 1. `requireUser()`；用 zod 驗證 body（`{ body: string }`，即係最後編輯嘅內容）
-2. 權限：別人已經跟進 → 只有 admin 可以寄，否則 403。對話仍是 `unassigned` 時，寄出會不會把寄件人變成跟進人，**未決定**。未確認前不准新寫自動接手
+2. 權限：別人已經跟進 → 只有 admin 可以寄，否則 403。對話仍是 `unassigned` 時，寄出後寄件人變成跟進人：`status` 變 `in_progress`，`assigned_to` 係撳 Send 的同事。原因：項目擁有人 2026-12-05 確認
 3. **防重複**：`update drafts set status='sending', body=$body where id=$id and status='pending'`，影響 0 行就回 409
 4. 產生 Message-ID：`<{uuid}@{INBOUND_DOMAIN}>`；先 insert `messages`（outbound，`send_status='sending'`）
 5. 組信：
@@ -769,7 +769,7 @@ const AiOutput = z.object({
 - **輸出必須係 JSON**，格式 `{"category","snippet","draft_reply","language"}`（⚠️ prompt 入面一定要出現 "JSON" 呢個字，DeepSeek 冇呢個字會報錯）
 - category 只可以係：產品查詢、報價請求、投訴、技術支援、其他
 - snippet：一至兩句，最多 60 字
-- draft_reply 用英文。中文信不入庫，所以不准再寫中文回覆流程。簡體還是繁體仍未決定，未決定前不准為這個分支寫程式
+- draft_reply 用英文。中文信不入庫，所以不准再寫中文回覆流程。2026-12-06 項目擁有人決定：客戶寫簡體時，回覆用繁體同英文，不用簡體。中文信仍然不入庫，所以仍未為這個分支寫程式
 - **只可以用 `<knowledge>` 入面嘅資料**回答價錢、規格、交貨期、政策。冇資料就寫「[需確認：xxx]」，**唔准自己作**
 - 每封入庫的信先搜尋 Google Drive 放進知識庫的產品說明。一段都對唔到時，唔再呼叫聊天模型，`draft_reply` 只可以係這句，不准加字，亦不准做客人要求的其他工作：`This question is not related to our current matters. Please contact customer service. A customer service member will review it.` 已對到產品說明但缺少價錢、規格、交貨期或政策，仍然用 `[需確認：xxx]`
 - 唔使寫簽名（系統會自動加）
@@ -840,7 +840,7 @@ export async function embedText(text: string, kind: 'query' | 'document'): Promi
 
 ### 9.7 知識庫上載（Admin）
 
-> 知識庫頁、統計 Dashboard、Email 收件地址頁，`03` 未有版面。未給版面前只可以做 API，不准自己畫這三頁。
+> 知識庫頁用 2026-12-05 的版面：`/admin/knowledge`。統計 Dashboard 仍然未有版面，未給之前不准畫。Email 頁已有 2026-12-05 收件總覽。
 
 1. 上載 `.txt` / `.md`（最大 2MB），或者直接貼文字；必須填來源名稱
 2. Chunking：每段約 500 字，overlap 約 50 字，盡量喺段落 / 句號位切

@@ -46,6 +46,21 @@ test('an invalid reply plus address is not a conversation hint', () => {
   assert.equal(parsed.payload.conversation_hint, null);
 });
 
+test('mail forwarded from a Gmail mailbox stays in that mailbox', () => {
+  const gmail = { id: 'mb-gmail', address: 'timechantasia@gmail.com', is_default: true };
+  const parsed = inbound({
+    mailboxes: [sales, mailbox, gmail],
+    to: ['Support <support@cs.rabbitjuicy.com>'],
+    headers: {
+      To: 'timechantasia@gmail.com',
+      'Delivered-To': 'timechantasia@gmail.com',
+      'X-Forwarded-For': 'timechantasia@gmail.com support@cs.rabbitjuicy.com',
+      'X-Forwarded-To': 'support@cs.rabbitjuicy.com',
+    },
+  });
+  assert.equal(parsed.mailboxId, 'mb-gmail');
+});
+
 test('threading headers are split and deduplicated', () => {
   const parsed = inbound({
     headers: {

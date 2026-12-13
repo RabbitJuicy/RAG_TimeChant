@@ -7,6 +7,8 @@
 > v2.1 修訂：網域用 `rabbitjuicy.com`。代碼放 GitHub，用 Docker 行 app，之後同一個 image 上 AWS。取代 v2.0 的 Vercel。郵件仍用 Resend，資料庫仍用 Supabase。未填項目見 `PROGRESS.md`。
 >
 > v2.2 修訂：系統名 **TimeChant RAG**。保留下來的客人信全部在本平台回覆，用來睇同事回覆效率，亦方便大家共用一個平台管理。Gmail 只負責把信轉寄入來，同事不要在 Gmail 回覆。寄件人必須是 Resend 已驗證的域名，`gmail.com` 不能做寄件人。社交媒體、中文、宣傳信不入庫。
+>
+> v2.3 修訂：畫面標題同系統名改為 **RAG Email System**（2026-12-13）。登入頁左上、頁首同瀏覽器分頁都用這個名。
 
 > ## ⚠️ 畀 Cursor / Claude Code 嘅最高指令
 > 1. **嚴格按照文件執行。** 文件之間如有衝突：技術細節以 `02` 為準，視覺以 `03` 為準。同 `PROGRESS.md` 最新決定有衝突時，跟 `PROGRESS.md`。
@@ -22,7 +24,7 @@
 建立一個內部客戶郵件管理系統，畀 CS / Sales 團隊用嚟：
 
 - 集中接收同管理客戶 email（支援多個收件地址，例如 Gmail、`@timechant.com`，或其他地址）
-- 保留下來的客人信全部在 TimeChant RAG 回覆。同事不要在 Gmail 或其他郵箱直接回覆
+- 保留下來的客人信全部在 RAG Email System 回覆。同事不要在 Gmail 或其他郵箱直接回覆
 - AI 自動分類、摘要、草擬回覆
 - 團隊協作：睇完一封信再交給一位同事、內部備註、狀態追蹤
 - 統計回覆時效同工作量。只計算在本平台寄出的回覆
@@ -95,7 +97,7 @@
 - 用該封信上的同事名掣交給一位在職同事 → `in_progress`，`assigned_to` = 該同事。一次只交一封信
 - 別人已經跟進時，只有 Admin 可以再交給另一位同事
 - 「標記完成」→ `closed`
-- 寄出一封仍是 `unassigned` 的信，會不會自動變成跟進人：**未決定**。未確認前不准新寫自動接手
+- 寄出一封仍是 `unassigned` 的信，寄件人變成跟進人：`in_progress`，`assigned_to` 係撳 Send 的同事。睇信仍然唔會自動變成跟進人。原因：項目擁有人 2026-12-05 確認。寄信路徑已經係咁做
 - **已完成嘅對話收到客戶新回覆 → 自動重開**：原負責人仲在職就變 `in_progress`，否則變 `unassigned`
 - 「已回覆 / 等客戶回覆」唔係狀態，係由最後一封訊息嘅方向（`last_message_direction`）推算出嚟
 
@@ -116,7 +118,7 @@
 ### 5.2 寄信（Outbound）
 - 經 Resend 由對應嘅公司收件地址寄出
 - 寄件人必須是 Resend 已驗證域名上的地址。`gmail.com` 可以收信，不能做寄件人
-- 同事只在 TimeChant RAG 撳寄出。在 Gmail 回覆的信不會進入平台，也不計入回覆效率
+- 同事只在 RAG Email System 撳寄出。在 Gmail 回覆的信不會進入平台，也不計入回覆效率
 - 設定正確嘅 threading header，客戶回覆會自動返入同一個對話
 - 寄出嘅信存入 `messages`（`direction = outbound`）
 - 唔可以重複寄：撳兩下、網絡 retry 都只會寄一次
@@ -131,11 +133,12 @@
 - **摘要**：一至兩句，顯示喺列表
 - **草擬回覆**：參考知識庫（RAG），存入 `drafts` 表，等同事修改後先寄。入庫的信是英文，草稿用英文
 - **RAG 搜尋模型**：只用 OpenRouter 的 Qwen embedding，`qwen/qwen3-embedding-8b`。唔用其他 embedding 搜尋知識庫
-- **每週一更新知識庫**：香港時間每週一自動讀 Google Drive 資料夾「AI agent」的產品說明，檢查有冇更新。有更新先重新放入知識庫，並用同一個 Qwen embedding。`01`、`02`、`03`、`PROGRESS` 唔入知識庫。2026-12-05 已加每週一路徑。App 未有 Google Drive 登入，所以未讀到資料夾，亦未重新嵌入
+- **每週一更新知識庫**（2026-12-05 項目擁有人指定，並要標在本檔）：香港時間每一個星期一，AI 要返 Google Drive 資料夾「AI agent」睇產品說明有冇更新。有更新先用 `qwen/qwen3-embedding-8b` 重新嵌入。冇更新就唔好重新嵌入。`01`、`02`、`03`、`PROGRESS` 唔入知識庫。檢查已寫入 app：第一次只記錄修改時間，不會把全部說明再嵌入；之後只嵌入修改時間有變的檔。2026-12-05 已用 TimeChant RAG 專案 `timechant-rag` 的服務帳戶 Monday Drive 接上，只讀。資料夾「AI agent」已共用給這個帳戶作檢視者。第一次檢查已記錄 15 份產品說明的修改時間，沒有重新嵌入。n8n 專案沒有使用
+- **知識庫頁**：`/admin/knowledge`，只限 Admin。上面加來源（名稱、貼上文字，或 `.txt` / `.md`，最大 2 MB），下面列表顯示來源名稱、加入日期、段數，刪除前先確認。顏色用 `03` §2。2026-12-05 項目擁有人要代理自己定這個版面
 - **讀信的寫法同內容**：寫回覆之前，AI 要讀這一封信的寫法同內容，以及這段對話裡已有的信
 - **寫回覆的模型**：用平價的 `deepseek/deepseek-v4-flash`，或更新的 DeepSeek。這個模型失敗，先先試後備模型
 - **回覆頁 AI agent**：同事可以寫想點改這份草稿，撳 Write。結果可以 Insert 入草稿，例如一句 `With very best regards,`。人仍然要撳 Send 先寄出。顏色用 `03` §2，唔用外來樣例的紫色。2026-12-05 已放在回覆頁
-- **中文信不入庫**，所以沒有中文回覆流程。客戶寫簡體時回覆用繁體還是簡體，仍然未決定，未決定前不准寫
+- **中文信不入庫**，所以沒有中文回覆流程。2026-12-06 項目擁有人決定：客戶寫簡體時，回覆用繁體同英文，不用簡體。中文信仍然不入庫，所以仍未寫中文回覆程式
 - **唔准作資料**：知識庫冇嘅資料，草稿入面要標「[需確認]」
 - **唔准做其他工作**：每封入庫的信先對 Google Drive 的產品說明。對唔到時，草稿只可以寫 `This question is not related to our current matters. Please contact customer service. A customer service member will review it.` 唔再呼叫聊天模型
 - **失敗處理**：AI 失敗唔影響入庫。系統自動試下一個後備 model；全部失敗就由 queue 自動 retry（最多 5 次）。Admin 可以用 `/api/ai/health` 檢查
@@ -154,7 +157,7 @@
 
 ### 5.7 統計 Dashboard（只限 Admin）
 - 每日新對話數、回覆率、平均首次回覆時間
-- 回覆效率只計算在 TimeChant RAG 寄出的回覆。在 Gmail 直接回覆的信不計算
+- 回覆效率只計算在 RAG Email System 寄出的回覆。在 Gmail 直接回覆的信不計算
 - 分類分佈、各同事處理量
 - 時區一律用 `Asia/Hong_Kong`
 
@@ -165,10 +168,10 @@
 - [x] **公司網域**：`rabbitjuicy.com`（已購買）。App 公開網址係 `https://www.rabbitjuicy.com`（2026-12-01 確認，同日由 `app.rabbitjuicy.com` 改為 www）。本地開發仍然用 `http://localhost:3000`。`n8n` 同 `freescout` 唔改。
 - [x] **收件 domain**：主 domain 的 MX 唔改。收信用 subdomain，MX 指去 Resend。App 若在 `rabbitjuicy.com` 或 `app.rabbitjuicy.com`，收信域係 `cs.rabbitjuicy.com`；App 若在 `cs.rabbitjuicy.com`，收信域係 `mail.rabbitjuicy.com`。
 - [ ] **收件地址清單**：例如 `support@cs.rabbitjuicy.com`。地址、顯示名、簽名、default 未提供。
-- [ ] **客戶用簡體中文寫信**：照用繁體回覆（預設），定跟客戶用簡體？
+- [x] **客戶用簡體中文寫信**：回覆用繁體同英文，不用簡體。中文信仍然不入庫，所以仍未寫中文回覆程式。原因：項目擁有人 2026-12-06 指定
 - [x] **私隱**：接受。客戶 email 內容可以經 OpenRouter 傳去文件寫明的國產模型處理。聊天用 DeepSeek，失敗再試 Qwen 同 GLM。搜尋用 Qwen embedding。原因：項目擁有人 2026-12-01 選擇。知識庫頁面等版面，未做畫面。
 - [x] **月費方向**：唔用 Vercel。用 AWS + Resend + Supabase + OpenRouter（見 `02` §15）。AWS 帳號未接入。
-- [x] **回覆集中在平台**：系統名 TimeChant RAG。客人信在本平台回覆，用來睇同事效率同埋共用管理。Gmail 只轉寄入來。原因：項目擁有人 2026-11-29 指定。
+- [x] **回覆集中在平台**：系統名 RAG Email System（2026-12-13 由 TimeChant RAG 改名）。客人信在本平台回覆，用來睇同事效率同埋共用管理。Gmail 只轉寄入來。原因：項目擁有人 2026-11-29 指定集中回覆，2026-12-13 指定這個名。
 
 ---
 

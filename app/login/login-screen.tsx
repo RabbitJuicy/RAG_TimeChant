@@ -26,7 +26,7 @@ export async function LoginScreen({
       <div className="w-full max-w-[440px]">
         <div className="flex items-center gap-3">
           <BrandMark />
-          <p className="font-heading text-[22px] leading-none">TimeChant RAG System</p>
+          <p className="font-heading text-[22px] leading-none">RAG Email System</p>
         </div>
         <h1 className="mt-14 text-[40px] font-semibold leading-none tracking-tight">Welcome back</h1>
         <p className="mt-4 text-[15px] text-text-secondary">Please enter your details</p>
