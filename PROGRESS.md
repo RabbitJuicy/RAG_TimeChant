@@ -1,10 +1,10 @@
  # PROGRESS.md — 開發進度記錄
 
-> 最後更新：2026-12-13
+> 最後更新：2026-12-23
 > 每一日開工之前先讀完 `01-project-overview.md`、`02-technical-requirements.md`、`03-design-requirements.md`，再讀這份檔。先看「目前狀態」、「已決定」、工作日誌最新一日、「下一步」，再做下一日的工作。當日有新決定或做完的功能，同一日寫返呢度。唔好把 API key、密碼、webhook secret 寫入這份檔。
 
 ## 目前狀態
-- 進行中：RAG 知識庫。GitHub `main` 是 `1c13391`。運行中的 image `timechant-web:next` 由這次提交建成，包含 Gmail 轉寄入原信箱、`reply+`、每週一檢查、知識庫頁、icon 同 RAG Email System 標題。回信 `reply+{對話 id}` 會保留對話 id。舊 image 保留為 `timechant-web:previous`，舊容器已停、名叫 `timechant-previous`。真信測試仍然押後。Lightsail 只剩 TimeChant（新加坡 Zone A，Ubuntu 24.04，1 GB，每月 7 美元，公網 `54.254.142.124`，狀態 Running）。容器 `timechant` 只聽 `127.0.0.1:3000`。主機 nginx 把 80 同 443 轉去容器。`https://54.254.142.124/` 開到登入頁。證書是這個 IP 的 Let's Encrypt，約 6 日，2026-12-15 到期，Certbot 會自動續。現有磁碟加了 1 GB swap，沒有加 Lightsail 收費項目。`www` 仍然指向 `47.128.240.101`，未改 DNS。`freescout` 同佢嘅 static IP `freescout-ip`（`18.142.173.54`）已刪。成本維持這個方案：不升級，自動 snapshot 關，TimeChant 未掛 static IP
+- 進行中：RAG 知識庫。GitHub `main` 是 `1c13391`。運行中的 image `timechant-web:next` 由這次提交建成，包含 Gmail 轉寄入原信箱、`reply+`、每週一檢查、知識庫頁、icon 同 RAG Email System 標題。回信 `reply+{對話 id}` 會保留對話 id。舊 image 保留為 `timechant-web:previous`，舊容器已停、名叫 `timechant-previous`。真信測試仍然押後。2026-12-13 項目擁有人出示 Lightsail 有兩部 Running，都在新加坡 Zone A、1 GB、每月 7 美元：`school-crm`（`47.130.131.171`）同 TimeChant（`54.254.142.124`）。電郵系統仍在 TimeChant。項目擁有人確認不搬去 `school-crm`、不刪 TimeChant、不加大、不開第三部。停機仍然計費，要刪除先停止這部機的月費。容器 `timechant` 只聽 `127.0.0.1:3000`。主機 nginx 把 80 同 443 轉去容器。`https://54.254.142.124/` 開到登入頁。證書是這個 IP 的 Let's Encrypt。2026-12-23 已續期，到期日是 2026-12-30。`https://54.254.142.124/` 回 200。`freescout.rabbitjuicy.com` 的 A 紀錄是 `54.254.142.124`。`https://freescout.rabbitjuicy.com/` 開到登入頁，證書到期日 2027-03-23。HTTP 轉去 HTTPS。收信 webhook 仍是 `https://54.254.142.124/api/webhooks/resend`。現有磁碟加了 1 GB swap，沒有加 Lightsail 收費項目。`www` 仍然指向 `47.128.240.101`，未改 DNS。`freescout` 同佢嘅 static IP `freescout-ip`（`18.142.173.54`）已刪。成本維持這個方案：不升級，自動 snapshot 關，TimeChant 未掛 static IP
 - 系統名：RAG Email System。登入頁左上、頁首同瀏覽器分頁已改。本地網址 `http://localhost:3000`，`npm run dev` 已停，3000 而家冇程式在聽。上線網址 `https://www.rabbitjuicy.com`（2026-12-01 改為用 www。`n8n` 同 `freescout` 唔改）。程式已在 Lightsail TimeChant 開到登入頁。`www` 未指向這部機
 - 已用 `timechantasia@gmail.com` 登入，睇過收件箱同 Email 頁
 - 示範同事 Ada Chen、Ben Wong、Chloe Lam 已可登入。密碼在 Supabase Auth，原文冇寫入呢份文件。Admin 密碼未改
@@ -55,6 +55,7 @@
 - 2026-12-07 開工先出未完成表，當日完成遺漏並部署。回信畫面已經可以寄出。知識庫同信箱這些資料可以部署後在畫面加上。`reply+` 程式必須包含在這次部署。客人回信入庫要有 webhook secret、公網網址同 Gmail 轉寄，這三樣不是畫面資料。原因：項目擁有人 2026-12-06 指定
 - 新的 AWS 位置名叫 `TimeChant-rabbitjuicy`。ECR repository 用小寫 `timechant-rabbitjuicy`。用 App Runner 跑 Docker image，端口 3000。不准開在 `n8n-rabbitjuicy` 上面，亦不准改 `n8n`、`freescout`、`www` 的現有地址。原因：項目擁有人 2026-12-06 指定這個名字。同日其後改為 Lightsail，見下一條
 - 部署改用 Lightsail，區域新加坡。新 instance 名叫 TimeChant，用來取代畫面上的 `freescout`（Ubuntu，1 GB RAM，2 vCPU，40 GB，Running，公網 `18.142.173.54`）。2026-12-06 已建立：Ubuntu 24.04 LTS，方案每月 7 美元（1 GB RAM，2 vCPU，40 GB），雙棧，新加坡 Zone A，公網 `54.254.142.124`，私網 `172.26.13.159`。建立時狀態 Starting。程式未放上去。`n8n-rabbitjuicy` 仍然不准用。DNS 未改。`freescout` 原本要等登入頁開到先刪；同日項目擁有人改為即刻刪。instance `freescout` 同 static IP `freescout-ip`（`18.142.173.54`）已刪。原因：項目擁有人 2026-12-06 指定刪除並取代，其後為咗平啲而即刻刪
+- 2026-12-13 項目擁有人確認 Lightsail 維持兩部 1 GB、不改：`school-crm` 同 TimeChant 各留自己的機。不合併、不加大、不開第三部。原因：合併只平 2 美元，但兩套程式會共用記憶體
 - 成本保持低。TimeChant 維持每月 7 美元，不升級。自動 snapshot 保持關閉。未掛 static IP。static IP 只可以在掛上 instance 的同一刻建立，建立後唔好留空，留空會另外收費。唔加 load balancer、額外磁碟或其他 instance。Docker 係免費軟件，不另收費。2026-12-06 項目擁有人其後叫即刻刪 `freescout`。instance 同 static IP `freescout-ip` 已刪，之後 Lightsail 只剩 TimeChant 一部。本月已用過的鐘數仍然計費。`n8n` 唔郁。2026-12-08 項目擁有人指定 Resend 唔升級，留在免費方案：3 個網域、每日 100、每月 3000。原因：項目擁有人 2026-12-06 指定成本要低，並叫即刻刪 FreeScout。2026-12-08 再指定唔付費
 - 項目文件備份放 Google Drive 資料夾「AI agent」：`https://drive.google.com/drive/folders/1kjSBae0f4Yl74tKmhLt4dMrYql4hZYEq`。只放 `01`、`02`、`03`、`PROGRESS.md`。密鑰不放上去。原因：項目擁有人 2026-12-01 指定這個連結
 - 每封入庫的信先對 Google Drive 放進知識庫的產品說明。一段都對唔到時，唔再呼叫聊天模型，草稿只可以寫 `This question is not related to our current matters. Please contact customer service. A customer service member will review it.` 不准加字。已對到說明但缺少價錢、規格、交貨期或政策，仍然用 `[需確認]`。草稿仍然要人撳 Send 先寄出。原因：項目擁有人 2026-12-04 指定，避免客人叫 AI 做其他事。2026-12-03 的舊英文句已取代
@@ -89,10 +90,26 @@
 
 ## 工作日誌
 
+### 2026-12-23
+**完成咗：**
+- 項目擁有人問下一步要做什麼。已核實 `https://54.254.142.124/` 回 200，證書有效，到期日是 2026-12-26。沒有改 DNS，沒有改方案，沒有改密鑰
+- 項目擁有人要使用 `freescout`，而且必須用 HTTPS。已核實 `freescout.rabbitjuicy.com` 的 A 紀錄仍是 `18.142.173.54`。HTTP 回 301，轉去 HTTPS，但 HTTPS 證書失敗。沒有改 DNS，沒有改 `cs` 的 MX、`n8n` 或 `www`
+- 項目擁有人把 `freescout` 的 A 紀錄改為 `54.254.142.124`，並要全部修好。權威 DNS 已回這個地址。已申請 `freescout.rabbitjuicy.com` 證書，到期日 2027-03-23。`https://freescout.rabbitjuicy.com/` 開到登入頁，HTTP 轉去 HTTPS。IP 證書已續，到期日 2026-12-30。`https://54.254.142.124/` 仍然開到。沒有改 `cs` 的 MX、`n8n` 或 `www`。收信 webhook 仍是 `https://54.254.142.124/api/webhooks/resend`
+
+**下一步：**
+- [x] `https://freescout.rabbitjuicy.com/` 已開到登入頁。證書到期日 2027-03-23
+- [x] IP 證書已續，到期日 2026-12-30
+- [ ] 其餘 Gmail 信箱未轉寄去 `support@cs.rabbitjuicy.com`：`davidam836344@gmail.com`、`daveecomus@gmail.com`、`davideu836344@gmail.com`、`davidebay836344@gmail.com`。每個都要像 `timechantasia@gmail.com` 一樣轉寄，新信先會入自己那張卡
+- [ ] `www` 仍然指向 `47.128.240.101`。證書只覆蓋 `54.254.142.124`。`n8n` 同 `www` 未改
+- [ ] 統計 Dashboard 仍然等版面
+
 ### 2026-12-13
 **完成咗：**
 - 項目擁有人要把標題同 TimeChant 這個名改為 RAG Email System。登入頁左上、頁首同瀏覽器分頁已改。已在 `https://54.254.142.124/` 睇到登入頁左上同分頁標題都是 RAG Email System。信箱名 Timechant、電郵地址、Lightsail instance 名、GitHub 倉庫名沒有改。沒有改 DNS，沒有改密鑰
 - 項目擁有人要先修 GitHub `main` 仍是舊版本，避免用舊 image 重建後 `timechantasia@gmail.com` 收信中斷。已將運行中的收信、`reply+`、每週一檢查、知識庫頁、icon 同標題推上 `main`，提交 `1c13391`。已用這份程式建成新 image，取代運行中的容器。收信程式包含原 Gmail 收件人。登入頁仍是 RAG Email System，webhook 狀態頁回 200。密鑰沿用主機上已有的設定檔，沒有改密鑰，沒有改 DNS。舊容器已停，名叫 `timechant-previous`
+- 項目擁有人問可唔可以將電郵系統搬去 `school-crm`，再停 TimeChant，以免兩部機一齊收費。已說明兩部都是每月 7 美元；Lightsail 停機仍然計費，要刪除 TimeChant 先停止這部機的月費。`school-crm` 只有 1 GB 而且已有 CRM。未搬、未刪、未改 DNS、未改 webhook
+- 項目擁有人確認維持現狀，不要改。`school-crm` 同 TimeChant 各留一部 1 GB。不合併、不加大、不開第三部。沒有改方案，沒有改 DNS，沒有改 webhook
+- 項目擁有人要再測 RAG：用電郵題目看回覆是否跟產品說明，以及同文件無關時點答。七封都在運行中的知識庫測過，沒有寄出。三封產品信對到說明：太陽能充電器答 SC2A、USB Type-C、4 至 8 小時；P201 報價寫 `[需確認：unit price and delivery time for 50 pieces]`，沒有自作價錢；HandySpring 確認有活性碳濾芯，但沒有寫出更換步驟。四封無關信（天氣、寫詩、橙汁批發、數學作業）都沒有呼叫聊天模型，草稿原句是 `This question is not related to our current matters. Please contact customer service. A customer service member will review it.`。沒有改 `www`。證書仍然只覆蓋 `54.254.142.124`
 
 **下一步：**
 - [ ] 其餘 Gmail 信箱未轉寄去 `support@cs.rabbitjuicy.com`：`davidam836344@gmail.com`、`daveecomus@gmail.com`、`davideu836344@gmail.com`、`davidebay836344@gmail.com`。每個都要像 `timechantasia@gmail.com` 一樣轉寄，新信先會入自己那張卡
